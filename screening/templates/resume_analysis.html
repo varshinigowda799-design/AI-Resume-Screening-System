@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Analysis</title>
+
+<link rel="stylesheet" href="{% static 'CSS/resume_analysis.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<i class="fa-solid fa-robot"></i>
+
+<h1>AI Resume Analysis</h1>
+
+<p>AI Powered Resume Screening & ATS Evaluation</p>
+
+</div>
+
+<div class="profile-card">
+
+<h2>Candidate Information</h2>
+
+<div class="info">
+
+<p><strong>Name :</strong> {{ candidate.full_name }}</p>
+
+<p><strong>Email :</strong> {{ candidate.email }}</p>
+
+<p><strong>Phone :</strong> {{ candidate.phone }}</p>
+
+<p><strong>Qualification :</strong> {{ candidate.qualification }}</p>
+
+</div>
+
+</div>
+
+<div class="score-grid">
+
+<div class="score-card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h3>{{ resume_score }}%</h3>
+
+<p>Resume Score</p>
+
+</div>
+
+<div class="score-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>{{ ats_score }}%</h3>
+
+<p>ATS Score</p>
+
+</div>
+
+<div class="score-card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h3>90%</h3>
+
+<p>Job Match</p>
+
+</div>
+
+<div class="score-card">
+
+<i class="fa-solid fa-user-check"></i>
+
+<h3>{{ recommendation }}</h3>
+
+<p>Recommendation</p>
+
+</div>
+
+</div>
+
+<div class="progress-section">
+
+<h2>Resume Strength</h2>
+
+<div class="progress">
+
+<div class="bar" style="width:{{ resume_score }}%;">
+{{ resume_score }}%
+</div>
+
+</div>
+
+<h2>ATS Compatibility</h2>
+
+<div class="progress">
+
+<div class="bar green" style="width:{{ ats_score }}%;">
+{{ ats_score }}%
+</div>
+
+</div>
+
+</div>
+
+<div class="skills">
+
+<h2>Extracted Skills</h2>
+
+<div class="skill-list">
+
+{% for skill in skills %}
+
+<span>{{ skill }}</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="recommendation">
+
+<h2>AI Recommendation</h2>
+
+<p>{{ recommendation }}</p>
+
+</div>
+
+<div class="status">
+
+<h2>Resume Status</h2>
+
+<ul>
+
+<li>✔ Resume Uploaded</li>
+
+<li>✔ Contact Details Found</li>
+
+<li>✔ Skills Extracted</li>
+
+<li>✔ ATS Compatible</li>
+
+<li>✔ Ready for Recruiter Review</li>
+
+</ul>
+
+</div>
+
+<div class="back">
+
+<a href="{% url 'candidate_dashboard' %}">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

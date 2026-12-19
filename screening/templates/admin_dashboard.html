@@ -1,0 +1,248 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'CSS/admin_dashboard.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>Admin Panel</h2>
+
+<a href="{% url 'admin_dashboard' %}">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+<a href="{% url 'manage_recruiters' %}">
+<i class="fa-solid fa-building"></i>
+Recruiters
+</a>
+
+<a href="{% url 'manage_candidates' %}">
+<i class="fa-solid fa-users"></i>
+Candidates
+</a>
+
+<a href="{% url 'manage_jobs' %}">
+<i class="fa-solid fa-briefcase"></i>
+Jobs
+</a>
+
+<a href="{% url 'manage_applications' %}">
+<i class="fa-solid fa-file-lines"></i>
+Applications
+</a>
+
+<a href="{% url 'manage_interviews' %}">
+<i class="fa-solid fa-calendar-check"></i>
+Interviews
+</a>
+
+<a href="{% url 'activity_logs' %}">
+<i class="fa-solid fa-clock-rotate-left"></i>
+Activity Logs
+</a>
+
+<a href="{% url 'admin_logout' %}">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+<a href="{% url 'system_settings' %}">
+    <i class="fa-solid fa-gear"></i>
+    System Settings
+</a>
+
+<a href="{% url 'admin_profile' %}">
+    <i class="fa-solid fa-user-shield"></i>
+    Admin Profile
+</a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Admin Dashboard</h1>
+
+<div class="admin">
+
+<i class="fa-solid fa-user-shield"></i>
+
+System Administrator
+
+</div>
+
+</div>
+
+<!-- Statistics Cards -->
+
+<div class="cards">
+
+<div class="card">
+<i class="fa-solid fa-building"></i>
+<h2>{{ recruiters }}</h2>
+<p>Total Recruiters</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-users"></i>
+<h2>{{ candidates }}</h2>
+<p>Total Candidates</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-briefcase"></i>
+<h2>{{ jobs }}</h2>
+<p>Total Jobs</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-file-lines"></i>
+<h2>{{ applications }}</h2>
+<p>Total Applications</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-calendar-check"></i>
+<h2>{{ interviews }}</h2>
+<p>Total Interviews</p>
+</div>
+
+</div>
+
+<!-- Chart -->
+
+<div class="chart">
+
+<h2>System Statistics</h2>
+
+<div style="height:400px;">
+
+<canvas id="myChart"></canvas>
+
+</div>
+
+</div>
+
+
+<!-- Footer -->
+
+<div class="footer">
+
+<p>
+
+© 2026 AI Resume Screening System | Admin Dashboard
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: [
+'Recruiters',
+'Candidates',
+'Jobs',
+'Applications',
+'Interviews'
+],
+
+datasets: [{
+
+label: 'Total Count',
+
+data: [
+{{ recruiters }},
+{{ candidates }},
+{{ jobs }},
+{{ applications }},
+{{ interviews }}
+],
+
+backgroundColor: [
+'#2563EB',
+'#10B981',
+'#F59E0B',
+'#EF4444',
+'#8B5CF6'
+],
+
+borderRadius: 10
+
+}]
+
+},
+
+options: {
+
+responsive: true,
+
+maintainAspectRatio: false,
+
+plugins: {
+
+legend: {
+
+display: true
+
+}
+
+},
+
+scales: {
+
+y: {
+
+beginAtZero: true,
+
+ticks: {
+
+precision: 0
+
+}
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Available Jobs</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+/* Header */
+
+.header{
+background:linear-gradient(135deg,#0F172A,#2563EB);
+color:white;
+padding:30px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 6px 15px rgba(0,0,0,.15);
+}
+
+.header h1{
+font-size:34px;
+}
+
+.header p{
+margin-top:8px;
+opacity:.9;
+}
+
+.header i{
+font-size:55px;
+}
+
+/* Container */
+
+.container{
+width:90%;
+margin:40px auto;
+}
+
+/* Search */
+
+.search-box{
+display:flex;
+justify-content:center;
+margin-bottom:35px;
+}
+
+.search-box input{
+width:500px;
+padding:15px 20px;
+border:none;
+border-radius:40px;
+font-size:16px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+outline:none;
+}
+
+/* Job Card */
+
+.job-card{
+
+background:white;
+
+border-radius:18px;
+
+padding:28px;
+
+margin-bottom:25px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.job-card:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 12px 25px rgba(37,99,235,.15);
+
+}
+
+.job-title{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#1E3A8A;
+
+margin-bottom:15px;
+
+}
+
+.company{
+
+font-size:18px;
+
+color:#374151;
+
+margin-bottom:20px;
+
+}
+
+/* Details */
+
+.details{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+margin-bottom:20px;
+
+}
+
+.detail{
+
+background:#f8fafc;
+
+padding:12px;
+
+border-radius:10px;
+
+}
+
+.detail i{
+
+color:#2563EB;
+
+margin-right:8px;
+
+}
+
+/* Skills */
+
+.skills{
+
+margin-bottom:20px;
+
+}
+
+.tag{
+
+display:inline-block;
+
+background:#DBEAFE;
+
+color:#1E3A8A;
+
+padding:8px 14px;
+
+border-radius:25px;
+
+margin:5px;
+
+font-size:14px;
+
+font-weight:600;
+
+}
+
+/* Description */
+
+.description{
+
+background:#F9FAFB;
+
+padding:15px;
+
+border-radius:10px;
+
+margin-bottom:20px;
+
+color:#555;
+
+line-height:1.7;
+
+}
+
+/* Button */
+
+.btn{
+
+display:inline-block;
+
+background:linear-gradient(135deg,#2563EB,#1E40AF);
+
+color:white;
+
+padding:14px 28px;
+
+text-decoration:none;
+
+border-radius:10px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+button.btn {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+.btn:hover{
+
+background:linear-gradient(135deg,#1E40AF,#0F172A);
+
+transform:scale(1.05);
+
+}
+
+/* Empty */
+
+.empty{
+
+text-align:center;
+
+background:white;
+
+padding:60px;
+
+border-radius:15px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.empty i{
+
+font-size:70px;
+
+color:#9CA3AF;
+
+margin-bottom:20px;
+
+}
+
+.empty h2{
+
+color:#374151;
+
+margin-bottom:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endfor %}
+{% endif %}
+<div class="header">
+
+<div>
+
+<h1>Available Jobs</h1>
+
+<p>Discover the latest career opportunities and apply instantly.</p>
+
+</div>
+
+<i class="fa-solid fa-briefcase"></i>
+
+</div>
+
+<div class="container">
+
+<div class="search-box">
+
+<input type="text" placeholder="🔍 Search Job Title, Company or Skill...">
+
+</div>
+
+{% for job in jobs %}
+
+<div class="job-card">
+
+<div class="job-title">
+
+{{ job.job_title }}
+
+</div>
+
+<div class="company">
+
+<i class="fa-solid fa-building"></i>
+
+{{ job.company }}
+
+</div>
+
+<div class="details">
+
+<div class="detail">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<b>Location</b><br>
+
+{{ job.location }}
+
+</div>
+
+<div class="detail">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<b>Salary</b><br>
+
+{{ job.salary }}
+
+</div>
+
+</div>
+
+<div class="skills">
+
+<span class="tag">
+
+{{ job.skills }}
+
+</span>
+
+</div>
+
+<div class="description">
+
+{{ job.description }}
+
+</div>
+
+
+<form method="POST"
+      action="{% url 'apply_job' job.id %}">
+
+    {% csrf_token %}
+
+    <button type="submit" class="btn">
+        Apply Now
+    </button>
+
+</form>
+
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+
+<i class="fa-solid fa-folder-open"></i>
+
+<h2>No Jobs Available</h2>
+
+<p>Please check back later for new opportunities.</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

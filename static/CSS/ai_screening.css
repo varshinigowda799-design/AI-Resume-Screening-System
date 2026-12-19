@@ -1,0 +1,379 @@
+/* ===========================
+   AI Resume Screening CSS
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    color:#333;
+    padding:30px;
+}
+
+/* Header */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:25px 35px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.header h1{
+    font-size:32px;
+    font-weight:600;
+}
+
+.header p{
+    margin-top:8px;
+    opacity:.8;
+}
+
+.header i{
+    font-size:45px;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card i{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.card:nth-child(1) i{
+    color:#2563eb;
+}
+
+.card:nth-child(2) i{
+    color:#16a34a;
+}
+
+.card:nth-child(3) i{
+    color:#f59e0b;
+}
+
+.card:nth-child(4) i{
+    color:#dc2626;
+}
+
+.card h2{
+    font-size:34px;
+    color:#111827;
+}
+
+.card span{
+    color:#777;
+    font-size:15px;
+}
+
+/* Search */
+
+.search-box{
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.search-box input{
+
+    width:350px;
+
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    border:1px solid #ccc;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+.search-box select{
+
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    border:1px solid #ccc;
+
+}
+
+/* Table */
+
+.table-container{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#1e3a8a;
+
+    color:white;
+
+    padding:18px;
+
+    font-size:15px;
+
+}
+
+td{
+
+    padding:16px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tr:hover{
+
+    background:#f8fbff;
+
+}
+
+/* Candidate */
+
+.user{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+}
+
+.user img{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+}
+
+.user i{
+
+    font-size:35px;
+
+    color:#2563eb;
+
+}
+
+/* Progress Bar */
+
+.progress {
+    width: 120px;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    min-width: 0;
+    background: linear-gradient(
+        90deg,
+        #06B6D4,
+        #10B981
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+.score{
+
+    margin-top:8px;
+
+    font-weight:bold;
+
+}
+
+/* Status */
+
+.badge{
+
+    color:white;
+
+    padding:6px 16px;
+
+    border-radius:25px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.shortlisted{
+
+    background:#16a34a;
+
+}
+
+.review{
+
+    background:#f59e0b;
+
+}
+
+.rejected{
+
+    background:#dc2626;
+
+}
+.applied {
+    background: #2563EB;
+}
+
+/* Buttons */
+
+.btn{
+
+    text-decoration:none;
+
+    padding:8px 16px;
+
+    border-radius:8px;
+
+    color:white;
+
+    font-size:14px;
+
+    margin:3px;
+
+    display:inline-block;
+
+}
+
+.view{
+
+    background:#2563eb;
+
+}
+
+.download{
+
+    background:#0ea5e9;
+
+}
+
+.shortlist{
+
+    background:#16a34a;
+
+}
+
+.reject{
+
+    background:#dc2626;
+
+}
+
+.btn:hover{
+
+    opacity:.9;
+
+}
+
+/* Recommendation */
+
+.ai-box{
+
+    margin-top:30px;
+
+    background:white;
+
+    border-left:6px solid #2563eb;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.ai-box h3{
+
+    color:#1e3a8a;
+
+    margin-bottom:15px;
+
+}
+
+.ai-box p{
+
+    margin:8px 0;
+
+    line-height:1.6;
+
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:14px;
+
+}

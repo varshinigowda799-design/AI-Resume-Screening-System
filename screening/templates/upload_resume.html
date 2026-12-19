@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet" href="{% static 'CSS/upload_resume.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <h1>Upload Your Resume</h1>
+
+        <p>
+            Upload your latest resume in PDF or DOCX format.
+            Our AI will analyze your resume and match you with
+            suitable job opportunities.
+        </p>
+
+        <img src="{% static 'images/upload_resume.png' %}" alt="Resume">
+
+    </div>
+
+    <div class="right-panel">
+
+        <div class="upload-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <h2>Resume Upload</h2>
+
+            <p>Select your resume file.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <label for="resume" class="upload-box">
+
+                    <i class="fa-solid fa-file-arrow-up"></i>
+
+                    <span id="file-name">
+                        Click here to choose your resume
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.docx"
+                    required
+                    hidden>
+
+                <br><br>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-upload"></i>
+
+                    Upload Resume
+
+                </button>
+
+            </form>
+
+            {% if success %}
+                <p style="color:green;margin-top:15px;">
+                    {{ success }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const resumeInput = document.getElementById("resume");
+const fileName = document.getElementById("file-name");
+
+resumeInput.addEventListener("change", function(){
+
+    if(this.files.length > 0){
+        fileName.innerHTML = this.files[0].name;
+    }
+
+});
+
+</script>
+
+</body>
+</html>

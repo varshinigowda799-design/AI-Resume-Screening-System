@@ -1,0 +1,320 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recruiter Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'CSS/recruiter_dashboard.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+.chart-box{
+    width:80%;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>Recruiter</h2>
+
+<a href="{% url 'recruiter_dashboard' %}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+
+<a href="{% url 'create_job' %}">
+<i class="fa fa-plus"></i> Post Job
+</a>
+
+<a href="{% url 'view_jobs' %}">
+<i class="fa fa-briefcase"></i> Job Listings
+</a>
+
+<a href="{% url 'filter_candidates' %}">
+<i class="fa fa-users"></i> Candidates
+</a>
+
+<a href="{% url 'ai_screening' %}">
+<i class="fa fa-robot"></i> AI Screening
+</a>
+
+<a href="{% url 'view_applicants' %}">
+<i class="fa fa-file"></i> Applications
+</a>
+
+<a href="{% url 'recruiter_login' %}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main-content">
+
+<div class="topbar">
+
+<h1>Recruiter Dashboard</h1>
+
+</div>
+
+<!-- Cards -->
+
+<div class="cards">
+
+<div class="card">
+<h2>{{ total_jobs }}</h2>
+<p>Total Jobs</p>
+</div>
+
+<div class="card">
+<h2>{{ total_applications }}</h2>
+<p>Total Applications</p>
+</div>
+
+<div class="card">
+<h2>{{ shortlisted }}</h2>
+<p>Shortlisted</p>
+</div>
+
+<div class="card">
+<h2>{{ review }}</h2>
+<p>Review</p>
+</div>
+
+<div class="card">
+<h2>{{ rejected }}</h2>
+<p>Rejected</p>
+</div>
+
+<div class="card">
+<h2>{{ average_score }}%</h2>
+<p>Average AI Score</p>
+</div>
+
+<div class="card">
+<h2>{{ total_candidates }}</h2>
+<p>Total Candidates</p>
+</div>
+
+<div class="card">
+<h2>{{ highest_score }}%</h2>
+<p>Highest ATS</p>
+</div>
+
+<div class="card">
+<h2>{{ lowest_score }}%</h2>
+<p>Lowest ATS</p>
+</div>
+
+</div>
+
+<!-- Quick Actions -->
+
+<div class="quick-actions">
+
+<div class="action-card">
+
+<h3>Create Job</h3>
+
+<a href="{% url 'create_job' %}">
+<button>Open</button>
+</a>
+
+</div>
+
+<div class="action-card">
+
+<h3>View Jobs</h3>
+
+<a href="{% url 'view_jobs' %}">
+    <button>Open</button>
+</a>
+
+</div>
+
+<div class="action-card">
+
+<h3>View Applicants</h3>
+
+<a href="{% url 'view_applicants' %}">
+<button>View</button>
+</a>
+
+</div>
+
+<div class="action-card">
+
+<h3>AI Screening</h3>
+
+<a href="{% url 'ai_screening' %}">
+    <button>Open</button>
+</a>
+
+</div>
+
+<div class="action-card">
+
+<h3>Filter Candidates</h3>
+
+<a href="{% url 'filter_candidates' %}">
+    <button>Open</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- Chart -->
+
+<div class="chart-box">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h2>Recruitment Analytics</h2>
+
+<table style="width:100%;margin-top:20px;">
+
+<tr>
+
+<th>Total Jobs</th>
+
+<td>{{ total_jobs }}</td>
+
+</tr>
+
+<tr>
+
+<th>Total Candidates</th>
+
+<td>{{ total_candidates }}</td>
+
+</tr>
+
+<tr>
+
+<th>Total Applications</th>
+
+<td>{{ total_applications }}</td>
+
+</tr>
+
+<tr>
+
+<th>Average ATS</th>
+
+<td>{{ average_score }}%</td>
+
+</tr>
+
+<tr>
+
+<th>Highest ATS</th>
+
+<td>{{ highest_score }}%</td>
+
+</tr>
+
+<tr>
+
+<th>Lowest ATS</th>
+
+<td>{{ lowest_score }}%</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+const ctx=document.getElementById('chart');
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels:[
+'Shortlisted',
+'Review',
+'Rejected'
+],
+
+datasets:[{
+
+label:'Applications',
+
+data:[
+{{ shortlisted|default:0 }},
+{{ review|default:0 }},
+{{ rejected|default:0 }}
+],
+
+backgroundColor:[
+'#22c55e',
+'#f59e0b',
+'#ef4444'
+],
+
+borderRadius:10
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+legend:{
+display:false
+}
+},
+
+scales:{
+
+y:{
+beginAtZero:true
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

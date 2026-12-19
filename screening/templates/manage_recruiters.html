@@ -1,0 +1,165 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Recruiters</title>
+
+<link rel="stylesheet" href="{% static 'CSS/manage_recruiters.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<div class="header">
+
+<div>
+
+<h1>
+
+<i class="fa-solid fa-building"></i>
+
+Manage Recruiters
+
+</h1>
+
+<p>Administrator Recruiter Management Panel</p>
+
+</div>
+
+<a href="{% url 'recruiter_register' %}" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Recruiter
+
+</a>
+
+</div>
+
+<!-- Search -->
+
+<div class="search-box">
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Search Company or Recruiter">
+
+<button type="submit">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<!-- Table -->
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Company</th>
+
+<th>Recruiter</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for recruiter in recruiters %}
+
+<tr>
+
+<td>{{ recruiter.id }}</td>
+
+<td class="company">
+
+{{ recruiter.company_name }}
+
+</td>
+
+<td>
+
+<b>{{ recruiter.recruiter_name }}</b>
+
+</td>
+
+<td>
+
+<span class="email">
+
+{{ recruiter.email }}
+
+</span>
+
+</td>
+
+<td>
+
+{{ recruiter.phone }}
+
+</td>
+
+<td>
+
+<a
+class="delete"
+href="{% url 'delete_recruiter' recruiter.id %}">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6" class="empty">
+
+No Recruiters Available
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

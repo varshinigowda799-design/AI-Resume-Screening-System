@@ -1,0 +1,168 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Candidates</title>
+
+<link rel="stylesheet" href="{% static 'CSS/manage_candidates.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div>
+
+<h1>
+
+<i class="fa-solid fa-users"></i>
+
+Manage Candidates
+
+</h1>
+
+<p>Administrator Candidate Management Panel</p>
+
+</div>
+
+</div>
+
+<div class="search-box">
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Search Candidate by Name">
+
+<button type="submit">
+
+<i class="fa fa-search"></i>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Candidate</th>
+
+<th>Email</th>
+
+<th>Qualification</th>
+
+<th>Skills</th>
+
+<th>Resume</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for candidate in candidates %}
+
+<tr>
+
+<td>{{ candidate.id }}</td>
+
+<td>
+<b>{{ candidate.full_name }}</b>
+</td>
+
+<td>
+<span class="email">
+{{ candidate.email }}
+</span>
+</td>
+
+<td>
+{{ candidate.qualification }}
+</td>
+
+<td>
+<span class="skill">
+{{ candidate.skills }}
+</span>
+</td>
+
+<td>
+
+{% if candidate.resume %}
+
+<a
+class="resume"
+href="{{ candidate.resume.url }}"
+target="_blank">
+
+<i class="fa fa-file-pdf"></i>
+
+Resume
+
+</a>
+
+{% else %}
+
+No Resume
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+class="delete"
+href="{% url 'delete_candidate' candidate.id %}">
+
+<i class="fa fa-trash"></i>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="7">
+
+No Candidates Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | AI Resume Screening</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/candidate_verify_otp.css' %}">
+</head>
+
+<body>
+
+<div class="verify-page">
+    <div class="verify-card">
+
+        <div class="brand">
+            <span class="brand-icon">AI</span>
+            <span>AI Resume Screening</span>
+        </div>
+
+        <h2>Verify Your Email</h2>
+        <p class="subtitle">
+            Enter the 6-digit verification code sent to your registered email.
+        </p>
+
+        <p class="expiry">🔒 The code is valid for 10 minutes.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="otp">Verification Code</label>
+            <input
+                type="text"
+                id="otp"
+                name="otp"
+                placeholder="Enter 6-digit code"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                required
+            >
+
+            <button type="submit">Verify Code</button>
+        </form>
+
+        <div class="resend-link">
+            <a href="{% url 'candidate_forgot_password' %}">
+                Request a New Code
+            </a>
+        </div>
+
+        <div class="back-link">
+            <a href="{% url 'candidate_login' %}">← Back to Login</a>
+        </div>
+
+    </div>
+</div>
+
+    <p class="security-note">
+        🔒 Your account security is important to us.
+    </p>
+
+</div>
+
+</body>
+</html>

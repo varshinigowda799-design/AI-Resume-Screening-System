@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resume Uploaded Successfully</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#1E3A8A,#2563EB,#60A5FA);
+
+}
+
+.success-card{
+
+    width:520px;
+    background:white;
+    border-radius:20px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+    animation:popup .5s ease;
+
+}
+
+@keyframes popup{
+
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.icon{
+
+    width:110px;
+    height:110px;
+    background:#DCFCE7;
+    border-radius:50%;
+    margin:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.icon i{
+
+    font-size:60px;
+    color:#16A34A;
+
+}
+
+h2{
+
+    color:#1E3A8A;
+    margin-top:25px;
+    margin-bottom:15px;
+    font-size:32px;
+
+}
+
+p{
+
+    color:#555;
+    line-height:28px;
+    font-size:17px;
+    margin-bottom:35px;
+
+}
+
+.ok-btn{
+
+    display:inline-block;
+
+    background:linear-gradient(135deg,#2563EB,#1E3A8A);
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px 45px;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.ok-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 25px rgba(37,99,235,.35);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="success-card">
+
+<div class="icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<h2>Resume Uploaded Successfully!</h2>
+
+<p>
+
+Your resume has been uploaded successfully.
+
+Your application has been submitted to the recruiter.
+
+Click <b>OK</b> to return to your dashboard.
+
+</p>
+
+<a href="{% url 'candidate_dashboard' %}" class="ok-btn">
+
+<i class="fa-solid fa-house"></i>
+
+&nbsp; OK
+
+</a>
+
+</div>
+
+</body>
+
+</html>

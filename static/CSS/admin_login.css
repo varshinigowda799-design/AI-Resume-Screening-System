@@ -1,0 +1,232 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#0F172A,#1E3A8A);
+
+}
+
+.container{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.login-box{
+
+width:420px;
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+
+animation:fade .5s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(-30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+text-align:center;
+
+margin-bottom:35px;
+
+}
+
+.logo i{
+
+font-size:65px;
+
+color:#2563EB;
+
+margin-bottom:15px;
+
+}
+
+.logo h1{
+
+color:#111827;
+
+margin-bottom:8px;
+
+}
+
+.logo p{
+
+color:#666;
+
+}
+
+.input-box{
+
+position:relative;
+
+margin-bottom:25px;
+
+}
+
+.input-box i{
+
+position:absolute;
+
+left:15px;
+
+top:16px;
+
+color:#2563EB;
+
+font-size:18px;
+
+}
+
+.input-box input{
+
+width:100%;
+
+padding:15px 15px 15px 48px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:16px;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+.input-box input:focus{
+
+border-color:#2563EB;
+
+box-shadow:0 0 8px rgba(37,99,235,.3);
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:linear-gradient(135deg,#2563EB,#1D4ED8);
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 20px rgba(37,99,235,.35);
+
+}
+
+.message{
+
+background:#FEE2E2;
+
+color:#B91C1C;
+
+padding:12px;
+
+border-radius:8px;
+
+margin-bottom:20px;
+
+text-align:center;
+
+font-weight:bold;
+
+}
+
+.remember{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+}
+
+.remember-me{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    color:#555;
+    cursor:pointer;
+}
+
+.remember-me input{
+    width:16px;
+    height:16px;
+    accent-color:#2563EB;
+}
+
+.forgot-link{
+    text-decoration:none;
+    color:#2563EB;
+    font-size:15px;
+    font-weight:600;
+}
+
+.forgot-link:hover{
+    color:#1E3A8A;
+    text-decoration:underline;
+}

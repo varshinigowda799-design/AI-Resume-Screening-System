@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schedule Interview</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            width: 600px;
+            max-width: 90%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1E3A8A;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #2563EB;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #1D4ED8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Schedule Interview</h2>
+
+    <p>
+        <b>Candidate:</b>
+        {{ application.candidate.full_name }}
+    </p>
+
+    <p>
+        <b>Job:</b>
+        {{ application.job.job_title }}
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Interview Date:</label>
+        <input type="date" name="date" required>
+
+        <label>Interview Time:</label>
+        <input type="time" name="time" required>
+
+        <label>Interview Location:</label>
+        <input type="text" name="location"
+               placeholder="Enter interview location" required>
+
+        <label>Additional Notes:</label>
+        <textarea name="notes"
+                  placeholder="Enter interview instructions"></textarea>
+
+        <button type="submit">
+            Schedule Interview
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

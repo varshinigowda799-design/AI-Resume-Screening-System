@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>👤Candidate Profile</title>
+
+<link rel="stylesheet" href="{% static 'CSS/candidate_profile.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="profile-card">
+
+<div class="profile-header">
+
+<div class="profile-image">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+<h2>{{ candidate.full_name }}</h2>
+
+<p>Candidate Profile</p>
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="form-grid">
+
+<div class="input-box">
+
+<label>Full Name</label>
+
+<input type="text"
+name="full_name"
+value="{{ candidate.full_name }}">
+
+</div>
+
+<div class="input-box">
+
+<label>Email</label>
+
+<input type="email"
+name="email"
+value="{{ candidate.email }}">
+
+</div>
+
+<div class="input-box">
+
+<label>Phone</label>
+
+<input type="text"
+name="phone"
+value="{{ candidate.phone }}">
+
+</div>
+
+<div class="input-box">
+
+<label>Date of Birth</label>
+
+<input type="date"
+name="date_of_birth"
+value="{{ candidate.date_of_birth|date:'Y-m-d' }}">
+
+</div>
+
+<div class="input-box">
+
+<label>Gender</label>
+
+<select name="gender">
+
+<option value="Male"
+{% if candidate.gender == "Male" %}selected{% endif %}>
+Male
+</option>
+
+<option value="Female"
+{% if candidate.gender == "Female" %}selected{% endif %}>
+Female
+</option>
+
+<option value="Other"
+{% if candidate.gender == "Other" %}selected{% endif %}>
+Other
+</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Qualification</label>
+
+<input type="text"
+name="qualification"
+value="{{ candidate.qualification }}">
+
+</div>
+
+<div class="input-box full">
+
+<label>Address</label>
+
+<textarea
+name="address">{{ candidate.address }}</textarea>
+
+</div>
+
+<div class="input-box full">
+
+<label>Skills</label>
+
+<textarea
+name="skills">{{ candidate.skills }}</textarea>
+
+</div>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Update Profile
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

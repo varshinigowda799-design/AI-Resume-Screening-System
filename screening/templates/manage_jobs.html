@@ -1,0 +1,130 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Jobs</title>
+
+    <link rel="stylesheet" href="{% static 'CSS/manage_jobs.css' %}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="page-title">
+        <i class="fa-solid fa-briefcase"></i>
+        Manage Jobs
+    </h1>
+
+    <div class="search-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search Job Title..."
+                value="{{ request.GET.search }}">
+
+            <button type="submit">
+
+                <i class="fa fa-search"></i>
+
+                Search
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Job Title</th>
+
+                    <th>Company</th>
+
+                    <th>Location</th>
+
+                    <th>Salary</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for job in jobs %}
+
+                <tr>
+
+                    <td>{{ job.id }}</td>
+
+                    <td>{{ job.job_title }}</td>
+
+                    <td>{{ job.company }}</td>
+
+                    <td>{{ job.location }}</td>
+
+                    <td>{{ job.salary }}</td>
+
+                    <td>
+
+                        <a class="delete-btn"
+                           href="{% url 'delete_job_admin' job.id %}">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" style="text-align:center; padding:20px;">
+
+                        No Jobs Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

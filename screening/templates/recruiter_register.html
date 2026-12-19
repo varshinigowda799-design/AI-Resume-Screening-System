@@ -1,0 +1,1223 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Registration</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a 0%,
+                    #1e3a8a 50%,
+                    #2563eb 100%
+                );
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .page-container {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: stretch;
+        }
+
+
+        /* =====================================================
+           LEFT SIDE
+        ===================================================== */
+
+        .left-panel {
+            width: 55%;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 60px;
+        }
+
+
+        .left-content {
+            max-width: 560px;
+
+            color: white;
+
+            text-align: left;
+        }
+
+
+        /* Icon */
+
+        .brand-icon {
+            width: 72px;
+            height: 72px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 28px;
+
+            border-radius: 18px;
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.20);
+
+            font-size: 30px;
+        }
+
+
+        /* Main heading */
+
+        .left-content h1 {
+            font-size: 52px;
+
+            line-height: 1.1;
+
+            margin-bottom: 12px;
+        }
+
+
+        .left-content h2 {
+            font-size: 30px;
+
+            font-weight: 600;
+
+            color: #dbeafe;
+
+            margin-bottom: 22px;
+        }
+
+
+        .left-content p {
+            max-width: 500px;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            color: #e2e8f0;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* Features */
+
+        .feature-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+
+        .feature-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #f8fafc;
+
+            font-size: 16px;
+        }
+
+
+        .feature-item i {
+            color: #93c5fd;
+
+            font-size: 18px;
+        }
+
+
+        /* =====================================================
+           RIGHT SIDE
+        ===================================================== */
+
+        .right-panel {
+            width: 45%;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px;
+        }
+
+
+        /* =====================================================
+           REGISTER CARD
+        ===================================================== */
+
+        .register-card {
+            width: 470px;
+
+            background: #ffffff;
+
+            padding: 38px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.30);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .card-header {
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+
+        .card-header h2 {
+            font-size: 25px;
+
+            color: #1e3a8a;
+
+            margin-bottom: 8px;
+        }
+
+
+        .card-header p {
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           INPUT GROUP
+        ===================================================== */
+
+        .input-group {
+            width: 100%;
+
+            margin-bottom: 18px;
+        }
+
+
+        .input-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #1e293b;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           NORMAL INPUT BOX
+        ===================================================== */
+
+        .input-box {
+            width: 100%;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            border: 1.5px solid #cbd5e1;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            overflow: hidden;
+
+            transition: 0.2s;
+        }
+
+
+        .input-box:focus-within {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,0.10);
+        }
+
+
+        .input-box > i:first-child {
+            width: 48px;
+
+            min-width: 48px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            color: #2563eb;
+
+            font-size: 16px;
+        }
+
+
+        .input-box input {
+            flex: 1;
+
+            width: 100%;
+
+            height: 100%;
+
+            border: none;
+
+            outline: none;
+
+            padding: 0 14px;
+
+            background: transparent;
+
+            color: #1e293b;
+
+            font-size: 14px;
+        }
+
+
+        .input-box input::placeholder {
+            color: #94a3b8;
+        }
+
+
+        /* =====================================================
+           COMPANY DROPDOWN
+        ===================================================== */
+
+        .company-dropdown {
+            position: relative;
+
+            width: 100%;
+        }
+
+
+        /* Main company box */
+
+        .company-display {
+            width: 100%;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 16px;
+
+            background: #ffffff;
+
+            border: 1.5px solid #cbd5e1;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .company-display:hover {
+            border-color: #2563eb;
+        }
+
+
+        .company-dropdown.open .company-display {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,0.10);
+        }
+
+
+        /* Left side */
+
+        .company-display-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .company-display-left i {
+            width: 20px;
+
+            color: #2563eb;
+
+            font-size: 16px;
+
+            text-align: center;
+        }
+
+
+        #selectedCompany {
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        #selectedCompany.active {
+            color: #1e293b;
+        }
+
+
+        /* Arrow */
+
+        .company-arrow {
+            color: #2563eb;
+
+            font-size: 13px;
+
+            transition: transform 0.2s;
+        }
+
+
+        .company-dropdown.open .company-arrow {
+            transform: rotate(180deg);
+        }
+
+
+        /* =====================================================
+           COMPANY OPTIONS
+        ===================================================== */
+
+        .company-options {
+            position: absolute;
+
+            left: 0;
+
+            top: 55px;
+
+            width: 100%;
+
+            background: #ffffff;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 10px;
+
+            padding: 6px;
+
+            box-shadow:
+                0 15px 35px rgba(15,23,42,0.18);
+
+            z-index: 100;
+
+            display: none;
+        }
+
+
+        .company-dropdown.open .company-options {
+            display: block;
+        }
+
+
+        .company-option {
+            width: 100%;
+
+            min-height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 10px 12px;
+
+            border-radius: 7px;
+
+            color: #334155;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.15s;
+        }
+
+
+        .company-option i {
+            width: 20px;
+
+            color: #2563eb;
+
+            text-align: center;
+        }
+
+
+        .company-option:hover {
+            background: #eff6ff;
+
+            color: #1d4ed8;
+        }
+
+
+        /* =====================================================
+           PASSWORD
+        ===================================================== */
+
+        .password-box {
+            position: relative;
+        }
+
+
+        .password-box input {
+            padding-right: 50px;
+        }
+
+
+        .toggle-password {
+            position: absolute;
+
+            right: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: auto !important;
+
+            min-width: 0 !important;
+
+            color: #64748b !important;
+
+            cursor: pointer;
+
+            font-size: 16px !important;
+
+            z-index: 10;
+        }
+
+
+        .toggle-password:hover {
+            color: #2563eb !important;
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-message {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 11px;
+
+            margin-bottom: 18px;
+
+            border-radius: 8px;
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+
+            color: #b91c1c;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .register-button {
+            width: 100%;
+
+            height: 48px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #2563eb
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .register-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(37,99,235,0.30);
+        }
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        .login-link {
+            margin-top: 22px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+
+        .login-link a {
+            margin-left: 5px;
+
+            color: #2563eb;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .page-container {
+                flex-direction: column;
+            }
+
+            .left-panel {
+                width: 100%;
+
+                min-height: auto;
+
+                padding: 45px 25px;
+            }
+
+            .left-content {
+                text-align: center;
+            }
+
+            .brand-icon {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .left-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .feature-list {
+                align-items: center;
+            }
+
+            .right-panel {
+                width: 100%;
+
+                min-height: auto;
+
+                padding: 30px 20px 50px;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .register-card {
+                padding: 28px 20px;
+            }
+
+            .left-content h1 {
+                font-size: 34px;
+            }
+
+            .left-content h2 {
+                font-size: 22px;
+            }
+
+            .left-content p {
+                font-size: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page-container">
+
+
+    <!-- =====================================================
+         LEFT
+    ====================================================== -->
+
+    <section class="left-panel">
+
+        <div class="left-content">
+
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </div>
+
+
+            <h1>
+                Recruiter Portal
+            </h1>
+
+
+            <h2>
+                Hire Smarter with AI
+            </h2>
+
+
+            <p>
+                Register as a recruiter to post jobs,
+                screen resumes, shortlist candidates
+                and manage hiring efficiently.
+            </p>
+
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        Post and manage jobs
+                    </span>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        AI-powered resume screening
+                    </span>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                        Manage candidates easily
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RIGHT
+    ====================================================== -->
+
+    <section class="right-panel">
+
+
+        <div class="register-card">
+
+
+            <div class="card-header">
+
+                <h2>
+                    Create Recruiter Account
+                </h2>
+
+                <p>
+                    Start hiring top talent today
+                </p>
+
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                {% if error %}
+
+                    <div class="error-message">
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        {{ error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                     COMPANY
+                ================================================== -->
+
+                <div class="input-group">
+
+                    <label>
+                        Company Name
+                    </label>
+
+
+                    <div class="company-dropdown"
+                         id="companyDropdown">
+
+
+                        <div class="company-display"
+                             id="companyDisplay">
+
+
+                            <div class="company-display-left">
+
+                                <i class="fa-solid fa-building"></i>
+
+                                <span id="selectedCompany">
+                                    Select Company
+                                </span>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-chevron-down company-arrow"></i>
+
+                        </div>
+
+
+                        <div class="company-options">
+
+
+                            {% for company in companies %}
+
+                                <div class="company-option"
+                                     data-value="{{ company.id }}">
+
+                                    <i class="fa-solid fa-building"></i>
+
+                                    <span>
+                                        {{ company.company_name }}
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+                        <!-- Hidden field sent to Django -->
+
+                        <input
+                            type="hidden"
+                            name="company"
+                            id="company"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RECRUITER NAME
+                ================================================== -->
+
+                <div class="input-group">
+
+                    <label for="recruiter_name">
+                        Recruiter Name
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                        <input
+                            type="text"
+                            name="recruiter_name"
+                            id="recruiter_name"
+                            placeholder="Enter Recruiter Name"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EMAIL
+                ================================================== -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            placeholder="Enter Email"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PHONE
+                ================================================== -->
+
+                <div class="input-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            id="phone"
+                            maxlength="10"
+                            minlength="10"
+                            pattern="[0-9]{10}"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            placeholder="Enter 10 digit phone number"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PASSWORD
+                ================================================== -->
+
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-box password-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter Password"
+                            autocomplete="new-password"
+                            required>
+
+
+                        <i
+                            class="fa-solid fa-eye toggle-password"
+                            id="togglePassword">
+                        </i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     BUTTON
+                ================================================== -->
+
+                <button
+                    type="submit"
+                    class="register-button">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Register Recruiter
+
+                </button>
+
+
+
+                <!-- =================================================
+                     LOGIN
+                ================================================== -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="{% url 'recruiter_login' %}">
+                        Login Here
+                    </a>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   COMPANY DROPDOWN
+========================================================= */
+
+const companyDropdown =
+    document.getElementById("companyDropdown");
+
+const companyDisplay =
+    document.getElementById("companyDisplay");
+
+const selectedCompany =
+    document.getElementById("selectedCompany");
+
+const companyInput =
+    document.getElementById("company");
+
+
+/* Open / close dropdown */
+
+companyDisplay.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    companyDropdown.classList.toggle("open");
+
+});
+
+
+/* Select company */
+
+document.querySelectorAll(".company-option").forEach(function(option) {
+
+    option.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+
+        const companyId =
+            this.getAttribute("data-value");
+
+
+        const companyName =
+            this.querySelector("span").textContent.trim();
+
+
+        /* Put company ID into hidden input */
+
+        companyInput.value = companyId;
+
+
+        /* Show company name */
+
+        selectedCompany.textContent = companyName;
+
+        selectedCompany.classList.add("active");
+
+
+        /* Close dropdown */
+
+        companyDropdown.classList.remove("open");
+
+    });
+
+});
+
+
+/* Close when clicking outside */
+
+document.addEventListener("click", function() {
+
+    companyDropdown.classList.remove("open");
+
+});
+
+
+/* =========================================================
+   PASSWORD SHOW / HIDE
+========================================================= */
+
+const password =
+    document.getElementById("password");
+
+const togglePassword =
+    document.getElementById("togglePassword");
+
+
+togglePassword.addEventListener("click", function() {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        this.classList.remove("fa-eye");
+
+        this.classList.add("fa-eye-slash");
+
+    }
+
+    else {
+
+        password.type = "password";
+
+        this.classList.remove("fa-eye-slash");
+
+        this.classList.add("fa-eye");
+
+    }
+
+});
+
+
+/* =========================================================
+   PHONE NUMBER
+========================================================= */
+
+const phone =
+    document.getElementById("phone");
+
+
+phone.addEventListener("input", function() {
+
+    this.value =
+        this.value
+            .replace(/\D/g, "")
+            .slice(0, 10);
+
+});
+
+</script>
+
+
+</body>
+
+</html>

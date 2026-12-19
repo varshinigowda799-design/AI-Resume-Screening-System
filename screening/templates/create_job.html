@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Job</title>
+
+<link rel="stylesheet" href="{% static 'CSS/create_job.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Post New Job</h1>
+
+<p>
+Create professional job openings and let AI automatically screen the best candidates.
+</p>
+
+<img src="{% static 'images/job.png' %}" alt="Job">
+
+</div>
+
+<div class="right">
+
+<h2>Create Job</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="input-box">
+
+<label>Job Title</label>
+
+<input
+type="text"
+name="job_title"
+placeholder="Python Developer"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Company</label>
+
+<input
+type="text"
+name="company"
+placeholder="ABC Technologies"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Location</label>
+
+<input
+type="text"
+name="location"
+placeholder="Chennai"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Salary</label>
+
+<input
+type="text"
+name="salary"
+placeholder="6 LPA"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Required Skills</label>
+
+<textarea
+name="skills"
+rows="4"
+placeholder="Python, Django, SQL, HTML, CSS"
+required></textarea>
+
+</div>
+
+<div class="input-box">
+
+<label>Job Description</label>
+
+<textarea
+name="description"
+rows="6"
+placeholder="Describe the job role..."
+required></textarea>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-plus"></i>
+
+Create Job
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

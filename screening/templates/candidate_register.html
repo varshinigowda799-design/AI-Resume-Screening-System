@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Registration</title>
+
+<link rel="stylesheet" href="{% static 'CSS/candidate_register.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.password-group{
+    position:relative;
+}
+
+.password-group input{
+    width:100%;
+    padding-right:45px;
+}
+
+.password-group .toggle-password{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#666;
+    font-size:18px;
+}
+
+.password-group .toggle-password:hover{
+    color:#6d28d9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Side -->
+
+    <div class="left-panel">
+
+        <div class="overlay">
+
+            <h1>AI Resume Screening System</h1>
+
+            <p>
+                Register yourself and let Artificial Intelligence match your
+                profile with the best job opportunities.
+            </p>
+
+            <img src="{% static 'images/register.png' %}" alt="Register">
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right-panel">
+
+        <div class="form-box">
+
+            <h2>Create Account</h2>
+
+            <p>Register to continue</p>
+
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                
+
+                {% csrf_token %}
+
+                <!-- Full Name -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                           name="full_name"
+                           placeholder="Full Name"
+                           required>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Email Address"
+                           required>
+
+                </div>
+
+                <!-- Phone -->
+
+                <div class="input-group">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+    type="tel"
+    id="phone"
+    name="phone"
+    maxlength="10"
+    minlength="10"
+    pattern="[0-9]{10}"
+    inputmode="numeric"
+    placeholder="Enter 10-digit phone number"
+    required
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+>
+                </div>
+
+                <!-- Password -->
+
+                <div class="input-group password-group">
+
+    <i class="fa-solid fa-lock lock-icon"></i>
+
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        required>
+
+    <i class="fa-solid fa-eye eye-icon"
+       id="toggleIcon"
+       onclick="togglePassword()"></i>
+
+</div>
+
+                <button class="register-btn" type="submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="{% url 'candidate_login' %}">
+
+                    Login Here
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    let password = document.getElementById("password");
+    let icon = document.getElementById("toggleIcon");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    }else{
+
+        password.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+
+// Phone number: allow only 10 digits
+let phone = document.getElementById("phone");
+
+if (phone) {
+
+    phone.addEventListener("input", function () {
+
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

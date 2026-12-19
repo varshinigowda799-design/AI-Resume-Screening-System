@@ -1,0 +1,105 @@
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    min-height:100vh;
+}
+
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    height:100vh;
+    position:fixed;
+    background:linear-gradient(180deg,#0d47a1,#1976d2,#42a5f5);
+    color:white;
+    padding-top:30px;
+    box-shadow:5px 0 20px rgba(0,0,0,.3);
+}
+
+.sidebar h3{
+    color:white;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    font-size:17px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:white;
+    color:#1e3a8a;
+    border-radius:8px;
+    margin:5px;
+}
+
+/* Main Content */
+
+.content{
+    margin-left:260px;
+    padding:40px;
+    min-height:100vh;
+    background:white;
+    border-radius:25px 0 0 25px;
+    box-shadow:-10px 0 25px rgba(0,0,0,.15);
+}
+
+
+/* Welcome Box */
+
+.welcome{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    margin-bottom:30px;
+}
+
+/* Cards */
+
+
+.dashboard-card{
+    color:white;
+    border-radius:18px;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.35);
+}
+
+
+.card-body{
+    text-align:center;
+    padding:30px;
+}
+
+.card-body i{
+    font-size:40px;
+}
+
+/* Activity */
+
+.activity{
+    margin-top:30px;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.activity .card-header{
+    background:#1e3a8a;
+    color:white;
+    font-size:20px;
+}
+
+.activity .card-body{
+    background:white;
+}

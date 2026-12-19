@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Login | AI Resume Screening System</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f1f5f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: flex;
+            margin: 20px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Left Section */
+        .left-section {
+            width: 50%;
+            padding: 60px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 28px;
+        }
+
+        .left-section h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .left-section h2 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            max-width: 420px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #dbeafe;
+        }
+
+        .features {
+            margin-top: 30px;
+            list-style: none;
+        }
+
+        .features li {
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .features i {
+            margin-right: 10px;
+            color: #bfdbfe;
+        }
+
+        /* Right Section */
+        .right-section {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: white;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .login-card h2 {
+            color: #1e3a8a;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .error-message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            background: #fef2f2;
+            color: #dc2626;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .input-box:focus-within {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        .input-box i {
+            width: 45px;
+            text-align: center;
+            color: #2563eb;
+        }
+
+        .input-box input,
+        .input-box select {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            padding: 0 10px;
+            border: none;
+            outline: none;
+            color: #334155;
+            background: transparent;
+            font-size: 14px;
+        }
+
+        .input-box select {
+            cursor: pointer;
+        }
+
+        .input-box select option {
+            color: #334155;
+            background: white;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 40px;
+        }
+
+        .toggle-password {
+            width: 40px !important;
+            cursor: pointer;
+            color: #64748b !important;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: flex-end;
+            margin: 5px 0 25px;
+        }
+
+        .forgot-password {
+            color: #2563eb;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .security-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .security-text i {
+            color: #2563eb;
+            margin-right: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 15px;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .left-section {
+                padding: 35px 25px;
+                text-align: center;
+            }
+
+            .left-section h1 {
+                font-size: 28px;
+            }
+
+            .left-section p {
+                margin: auto;
+            }
+
+            .logo {
+                margin: 0 auto 20px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .right-section {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Left Section -->
+        <div class="left-section">
+
+            <div class="logo">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+
+            <h1>Recruiter Portal</h1>
+
+            <h2>Welcome Back!</h2>
+
+            <p>
+                Login to manage job postings, screen resumes,
+                and find the right candidates using our
+                AI-powered resume screening system.
+            </p>
+
+            <ul class="features">
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Manage your job postings
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    AI-powered resume screening
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Review and manage candidates
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Company-based recruitment access
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+
+            <div class="login-card">
+
+                <h2>Recruiter Login</h2>
+
+                <p class="subtitle">
+                    Login to access your recruiter account
+                </p>
+
+                {% if error %}
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Company Name -->
+                    <div class="input-group">
+
+                        <label for="company">
+                            Company Name
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-building"></i>
+
+                            <select name="company"
+                                    id="company"
+                                    required>
+
+                                <option value=""
+                                        selected
+                                        disabled>
+                                    Select Company
+                                </option>
+
+                                {% for company in companies %}
+                                    <option value="{{ company.id }}">
+                                        {{ company.company_name }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="input-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input type="email"
+                                   name="email"
+                                   id="email"
+                                   placeholder="Enter your email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-box password-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   name="password"
+                                   id="password"
+                                   placeholder="Enter your password"
+                                   required>
+
+                            <i class="fa-solid fa-eye toggle-password"
+                               id="togglePassword"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Forgot Password -->
+                    <div class="form-options">
+
+                        <a href="{% url 'recruiter_forgot_password' %}"
+                           class="forgot-password">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit"
+                            class="login-button">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+
+                    </button>
+
+                </form>
+
+                <!-- Registration Link -->
+                <p class="register-text">
+
+                    Don't have an account?
+                    <a href="{% url 'recruiter_register' %}">
+                        Register Here
+                    </a>
+
+                </p>
+
+                <p class="security-text">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure recruiter access
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const password =
+            document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                this.classList.remove("fa-eye");
+                this.classList.add("fa-eye-slash");
+
+            } else {
+
+                password.type = "password";
+                this.classList.remove("fa-eye-slash");
+                this.classList.add("fa-eye");
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

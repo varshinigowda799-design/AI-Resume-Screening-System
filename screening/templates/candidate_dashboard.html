@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'CSS/dashboard.css' %}">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>AI Resume</h2>
+
+    <a href="{% url 'candidate_dashboard' %}">
+        <i class="fa fa-home"></i> Dashboard
+    </a>
+
+    <a href="{% url 'candidate_profile' %}">
+        <i class="fa fa-user"></i> Profile
+    </a>
+
+    <a href="{% url 'upload_resume' %}">
+        <i class="fa fa-upload"></i> Upload Resume
+    </a>
+
+    <a href="{% url 'available_jobs' %}">
+        <i class="fa fa-briefcase"></i> Available Jobs
+    </a>
+
+    <a href="{% url 'application_history' %}">
+        <i class="fa fa-history"></i> My Applications
+    </a>
+
+    <a href="{% url 'candidate_logout' %}">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Candidate Dashboard</h1>
+
+        <div class="profile">
+            <i class="fa fa-user-circle"></i>
+            <span>Welcome {{ candidate.full_name }}</span>
+        </div>
+
+    </div>
+
+    <!-- Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fa fa-file-alt"></i>
+            <h2>92%</h2>
+            <p>Resume Score</p>
+        </div>
+
+        <div class="card">
+            <i class="fa fa-briefcase"></i>
+            <h2>8</h2>
+            <p>Applications</p>
+        </div>
+
+        <div class="card">
+            <i class="fa fa-check-circle"></i>
+            <h2>3</h2>
+            <p>Shortlisted</p>
+        </div>
+
+        <div class="card">
+            <i class="fa fa-calendar"></i>
+            <h2>2</h2>
+            <p>Interviews</p>
+        </div>
+
+    </div>
+
+    <!-- Action Cards -->
+
+    <div class="action-section">
+
+        <div class="action-card">
+
+            <i class="fa fa-upload"></i>
+
+            <h3>Upload Resume</h3>
+
+            <p>Upload your latest resume.</p>
+
+            <a href="{% url 'upload_resume' %}">
+                Open
+            </a>
+
+        </div>
+
+        <div class="action-card">
+
+            <i class="fa fa-user-edit"></i>
+
+            <h3>Profile</h3>
+
+            <p>Update your profile.</p>
+
+            <a href="{% url 'candidate_profile' %}">
+                Open
+            </a>
+
+        </div>
+
+        
+
+        <div class="action-card">
+
+            <i class="fa fa-history"></i>
+
+            <h3>My Applications</h3>
+
+            <p>Check your application history.</p>
+
+            <a href="{% url 'application_history' %}">
+                View
+            </a>
+
+        </div>
+
+        <div class="action-card">
+
+            <i class="fa fa-robot"></i>
+
+            <h3>AI Resume Analysis</h3>
+
+            <p>Analyze your uploaded resume.</p>
+
+            <a href="{% url 'resume_analysis' %}">
+                Analyze
+            </a>
+
+        </div>
+
+    </div>
+    <div class="action-card">
+
+    <i class="fa fa-briefcase"></i>
+
+    <h3>Available Jobs</h3>
+
+    <p>Browse and apply for jobs.</p>
+
+    <a href="{% url 'available_jobs' %}" class="btn">
+        View All Jobs
+    </a>
+
+    <hr style="margin:20px 0;">
+
+    <h4>Latest Jobs</h4>
+
+    {% if jobs %}
+
+        {% for job in jobs|slice:":3" %}
+
+        <div class="mini-job">
+
+            <strong>{{ job.job_title }}</strong><br>
+
+            <small><b>Company:</b> {{ job.company }}</small><br>
+
+            <small><b>Location:</b> {{ job.location }}</small><br>
+
+            <small><b>Salary:</b> {{ job.salary }}</small><br>
+
+            {% if job.id %}
+                <a href="{% url 'apply_job' job.id %}" class="apply-mini">
+                    Apply Now
+                </a>
+            {% else %}
+                <span style="color:red;">Job ID Missing</span>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No jobs available.</p>
+
+    {% endif %}
+
+</div>
+
+   
+
+</div>
+
+</body>
+</html>

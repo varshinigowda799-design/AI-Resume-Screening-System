@@ -1,0 +1,171 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#F4F7FB;
+}
+
+.header{
+background:linear-gradient(135deg,#0F172A,#2563EB);
+padding:40px;
+text-align:center;
+color:white;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:18px;
+opacity:.9;
+}
+
+.filter-box{
+width:90%;
+max-width:1000px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.filter-box form{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+}
+
+.filter-box input,
+.filter-box select{
+padding:14px;
+width:250px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:15px;
+}
+
+.filter-box button{
+padding:14px 30px;
+background:#2563EB;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+font-weight:bold;
+transition:.3s;
+}
+
+.filter-box button:hover{
+background:#1D4ED8;
+}
+
+.container{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 12px 24px rgba(0,0,0,.2);
+}
+
+.profile{
+text-align:center;
+}
+
+.profile i{
+font-size:70px;
+color:#2563EB;
+margin-bottom:15px;
+}
+
+.profile h2{
+font-size:24px;
+color:#111827;
+}
+
+.card hr{
+margin:15px 0;
+border:none;
+border-top:1px solid #ddd;
+}
+
+.card p{
+margin:10px 0;
+color:#555;
+font-size:15px;
+}
+
+.card h3{
+margin-top:15px;
+margin-bottom:10px;
+color:#1E293B;
+}
+
+.skill{
+display:inline-block;
+padding:8px 15px;
+background:#DBEAFE;
+color:#1E40AF;
+border-radius:20px;
+font-size:13px;
+font-weight:bold;
+}
+
+.resume,
+.mail{
+display:inline-block;
+padding:10px 20px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+margin-top:15px;
+margin-right:10px;
+}
+
+.resume{
+background:#10B981;
+color:white;
+}
+
+.resume:hover{
+background:#059669;
+}
+
+.mail{
+background:#2563EB;
+color:white;
+}
+
+.mail:hover{
+background:#1D4ED8;
+}
+
+.empty{
+text-align:center;
+grid-column:1/-1;
+padding:50px;
+color:gray;
+font-size:22px;
+}

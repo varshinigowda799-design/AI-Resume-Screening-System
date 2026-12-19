@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Recommended Jobs</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #05245b;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #f7f9fd;
+            text-align: center;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #f7f9fd;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.1);
+        }
+
+        .score {
+            color: green;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .score-bar {
+            background: #e5e7eb;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 20px;
+        }
+
+        .score-fill {
+            background: #22c55e;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+        }
+
+        .skill-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e3a8a;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>AI Recommended Jobs</h1>
+
+    <p class="welcome">
+        Welcome {{ candidate.full_name }}
+    </p>
+
+    {% for item in recommendations %}
+
+    <div class="job-card">
+
+        <h2>{{ item.job.job_title }}</h2>
+
+        <p>
+            <b>Company:</b> {{ item.job.company }}
+        </p>
+
+        <p>
+            <b>Location:</b> {{ item.job.location }}
+        </p>
+
+        <p>
+            <b>Required Skills:</b> {{ item.job.skills }}
+        </p>
+
+        <p class="score">
+            {{ item.score }}% Match
+        </p>
+
+
+<div class="job-card">
+
+    <h2>Your Automatically Extracted Skills</h2>
+
+    {% for skill in extracted_skills %}
+
+        <span class="skill-tag">
+            {{ skill }}
+        </span>
+
+    {% empty %}
+
+        <p>No skills detected.</p>
+
+    {% endfor %}
+
+</div>
+
+
+        <div class="score-bar">
+
+            <div class="score-fill"
+                 style="width: {{ item.score }}%;">
+            </div>
+
+        </div>
+
+        <form method="POST"
+              action="{% url 'apply_job' item.job.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit">
+                Apply Now
+            </button>
+
+        </form>
+
+    </div>
+
+    {% empty %}
+
+    <div class="job-card empty">
+
+        <h2>No matching jobs found.</h2>
+
+        <p>
+            Try updating your resume with relevant skills.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'available_jobs' %}" class="back-link">
+        Back to Available Jobs
+    </a>
+
+</body>
+
+</html>

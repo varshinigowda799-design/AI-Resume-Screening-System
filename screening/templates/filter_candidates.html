@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Filter Candidates</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #172033;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd2dc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .button-box {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button,
+        .clear-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #e5e7eb;
+            color: #172033;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Filter Candidates</h1>
+
+    <!-- Filter Form -->
+    <div class="filter-box">
+
+        <form method="GET" class="filter-form">
+
+            <div>
+                <label for="skills">Skills</label>
+
+                <input
+                    type="text"
+                    id="skills"
+                    name="skills"
+                    placeholder="Example: HTML, React"
+                    value="{{ skills }}"
+                >
+            </div>
+
+            <div>
+                <label for="qualification">Qualification</label>
+
+                <input
+                    type="text"
+                    id="qualification"
+                    name="qualification"
+                    placeholder="Example: BCA, MCA"
+                    value="{{ qualification }}"
+                >
+            </div>
+
+            <div>
+                <label for="gender">Gender</label>
+
+                <select id="gender" name="gender">
+
+                    <option value="">All Genders</option>
+
+                    <option value="Male"
+                        {% if gender == "Male" %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female"
+                        {% if gender == "Female" %}selected{% endif %}>
+                        Female
+                    </option>
+
+                    <option value="Other"
+                        {% if gender == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="button-box">
+
+                <button type="submit">
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'filter_candidates' %}"
+                   class="clear-btn">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Candidate Results -->
+
+    <div class="table-box">
+
+        <h2>Candidate Results</h2>
+
+        {% if candidates %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Sl. No.</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Qualification</th>
+                    <th>Skills</th>
+                    <th>Gender</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for candidate in candidates %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ candidate.full_name }}</td>
+
+                    <td>{{ candidate.email }}</td>
+
+                    <td>{{ candidate.phone }}</td>
+
+                    <td>{{ candidate.qualification }}</td>
+
+                    <td>{{ candidate.skills }}</td>
+
+                    <td>{{ candidate.gender }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="no-data">
+            No candidates found for the selected filters.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

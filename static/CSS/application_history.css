@@ -1,0 +1,190 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#4c1d95,#6d28d9,#8b5cf6);
+
+min-height:100vh;
+
+}
+
+.container{
+
+display:flex;
+
+min-height:100vh;
+
+}
+
+/* Left */
+
+.left-panel{
+
+width:40%;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+padding:50px;
+
+color:white;
+
+text-align:center;
+
+}
+
+.left-panel h1{
+
+font-size:48px;
+
+margin-bottom:20px;
+
+}
+
+.left-panel p{
+
+font-size:18px;
+
+line-height:30px;
+
+margin-bottom:35px;
+
+}
+
+.left-panel img{
+
+width:360px;
+
+}
+
+/* Right */
+
+.right-panel{
+
+width:60%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* Card */
+
+.history-card{
+
+background:rgb(233, 220, 220);
+
+width:90%;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.history-card h2{
+
+text-align:center;
+
+color:#4c1d95;
+
+margin-bottom:25px;
+
+font-size:30px;
+
+}
+
+/* Table */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#4c1d95;
+
+color:rgb(233, 216, 216);
+
+padding:16px;
+
+font-size:17px;
+
+}
+
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #f0eaea;
+    color:black !important;         /* Dark text */
+    font-weight:500;
+}
+
+tr:hover{
+
+background:#e5e3ee;
+
+}
+
+/* Status */
+
+.accepted{
+
+background:#22c55e;
+
+color:white;
+
+padding:8px 18px;
+
+border-radius:20px;
+
+font-weight:bold;
+
+}
+
+.pending{
+
+background:#f59e0b;
+
+color:white;
+
+padding:8px 18px;
+
+border-radius:20px;
+
+font-weight:bold;
+
+}
+
+.rejected{
+
+background:#ef4444;
+
+color:white;
+
+padding:8px 18px;
+
+border-radius:20px;
+
+font-weight:bold;
+
+}

@@ -1,0 +1,136 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Profile</title>
+
+<link rel="stylesheet" href="{% static 'CSS/admin_profile.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <img src="{% static 'images/admin.png' %}" alt="Admin">
+
+            <h2>System Administrator</h2>
+
+            <span>AI Resume Screening System</span>
+
+        </div>
+
+        <div class="profile-body">
+
+            <div class="info">
+
+                <i class="fa-solid fa-user"></i>
+
+                <div>
+
+                    <h4>Full Name</h4>
+
+                    <p>Administrator</p>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <div>
+
+                    <h4>Email</h4>
+
+                    <p>admin@gmail.com</p>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <div>
+
+                    <h4>Phone</h4>
+
+                    <p>+91 9876543210</p>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <div>
+
+                    <h4>Role</h4>
+
+                    <p>System Administrator</p>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <i class="fa-solid fa-calendar"></i>
+
+                <div>
+
+                    <h4>Last Login</h4>
+
+                    <p>Today</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="edit">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Edit Profile
+
+            </button>
+
+            <button class="password">
+
+                <i class="fa-solid fa-key"></i>
+
+                Change Password
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

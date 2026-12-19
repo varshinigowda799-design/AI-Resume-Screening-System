@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Manage Interviews</title>
+
+<link rel="stylesheet"
+href="{% static 'CSS/manage_interviews.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Manage Interviews
+
+</h1>
+
+</div>
+
+<div class="search-box">
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Search Candidate">
+
+<button>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Candidate</th>
+
+<th>Job</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+<th>Location</th>
+
+<th>Status</th>
+
+<th>Delete</th>
+
+</tr>
+
+{% for interview in interviews %}
+
+<tr>
+
+<td>{{ interview.id }}</td>
+
+<td>{{ interview.application.candidate.full_name }}</td>
+
+<td>{{ interview.application.job.job_title }}</td>
+
+<td>{{ interview.interview_date }}</td>
+
+<td>{{ interview.interview_time }}</td>
+
+<td>{{ interview.location }}</td>
+
+<td>{{ interview.application.status }}</td>
+
+<td>
+
+<a
+class="delete"
+href="{% url 'delete_interview' interview.id %}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8">
+
+No Interviews Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

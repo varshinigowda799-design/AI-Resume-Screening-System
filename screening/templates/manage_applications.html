@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Manage Applications</title>
+
+<link rel="stylesheet"
+href="{% static 'CSS/manage_applications.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+
+<i class="fa-solid fa-file-lines"></i>
+
+Manage Applications
+
+</h1>
+
+</div>
+
+<div class="search-box">
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Search Candidate">
+
+<button>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Candidate</th>
+
+<th>Job</th>
+
+<th>Match</th>
+
+<th>ATS</th>
+
+<th>Status</th>
+
+<th>Delete</th>
+
+</tr>
+
+{% for application in applications %}
+
+<tr>
+
+<td>{{ application.id }}</td>
+
+<td>{{ application.candidate.full_name }}</td>
+
+<td>{{ application.job.job_title }}</td>
+
+<td>{{ application.match_score }}%</td>
+
+<td>{{ application.ats_score }}%</td>
+
+<td>{{ application.status }}</td>
+
+<td>
+
+<a
+class="delete"
+href="{% url 'delete_application' application.id %}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="7">
+
+No Applications Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

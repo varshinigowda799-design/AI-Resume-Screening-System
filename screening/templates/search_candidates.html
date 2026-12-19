@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Candidates</title>
+
+    <link rel="stylesheet" href="{% static 'CSS/search_candidates.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        <i class="fa-solid fa-users"></i>
+        Search Candidates
+    </h1>
+
+    <p>
+        Find the best candidates for your company
+    </p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <form method="GET">
+
+        <input
+        type="text"
+        name="q"
+        placeholder="Search by Name, Skills or Qualification"
+        value="{{ request.GET.q }}">
+
+        <button type="submit">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Search
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- CANDIDATES -->
+
+<div class="container">
+
+{% for candidate in candidates %}
+
+<div class="card">
+
+    <div class="profile">
+
+        <i class="fa-solid fa-circle-user"></i>
+
+        <h2>
+
+            {{ candidate.full_name }}
+
+        </h2>
+
+    </div>
+
+    <hr><br>
+
+    <p>
+
+        <i class="fa-solid fa-envelope"></i>
+
+        <b>Email :</b>
+
+        {{ candidate.email }}
+
+    </p>
+
+    <br>
+
+    <p>
+
+        <i class="fa-solid fa-phone"></i>
+
+        <b>Phone :</b>
+
+        {{ candidate.phone }}
+
+    </p>
+
+    <br>
+
+    <p>
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <b>Qualification :</b>
+
+        {{ candidate.qualification }}
+
+    </p>
+
+    <br>
+
+    <p>
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <b>Address :</b>
+
+        {{ candidate.address }}
+
+    </p>
+
+    <br>
+
+    <h3>Skills</h3>
+
+    <div class="skill">
+
+        {{ candidate.skills }}
+
+    </div>
+
+    <br><br>
+
+    {% if candidate.resume %}
+
+    <a
+    href="{{ candidate.resume.url }}"
+    target="_blank"
+    class="resume">
+
+        <i class="fa-solid fa-file-pdf"></i>
+
+        View Resume
+
+    </a>
+
+    {% endif %}
+
+    <a
+    href="mailto:{{ candidate.email }}"
+    class="mail">
+
+        <i class="fa-solid fa-envelope"></i>
+
+        Send Mail
+
+    </a>
+
+</div>
+
+{% empty %}
+
+<h2 style="text-align:center;color:gray;">
+
+No Candidates Found
+
+</h2>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

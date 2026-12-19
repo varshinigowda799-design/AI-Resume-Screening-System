@@ -1,0 +1,214 @@
+.header{
+background:linear-gradient(135deg,#0F172A,#1E3A8A);
+padding:35px;
+text-align:center;
+color:white;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+.header h1{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:18px;
+opacity:.9;
+}
+
+body{
+background:#F5F7FA;
+font-family:'Segoe UI',sans-serif;
+}
+
+.search-box{
+width:90%;
+max-width:800px;
+margin:35px auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.search-box input{
+width:75%;
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+.search-box button{
+padding:15px 30px;
+background:#2563EB;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+}
+
+.search-box button:hover{
+background:#1D4ED8;
+}
+
+.card{
+
+background:white;
+
+border-radius:18px;
+
+padding:25px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 30px rgba(0,0,0,.2);
+
+}
+
+.profile i{
+
+font-size:70px;
+
+color:#4F46E5;
+
+margin-bottom:15px;
+
+}
+
+.profile h2{
+
+font-size:24px;
+
+color:#111827;
+
+margin-bottom:10px;
+
+}
+
+.skill{
+
+display:inline-block;
+
+padding:8px 15px;
+
+background:#DBEAFE;
+
+color:#1E3A8A;
+
+margin:5px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:bold;
+
+}
+
+.resume{
+
+background:#10B981;
+
+color:white;
+
+padding:10px 20px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.resume:hover{
+
+background:#059669;
+
+}
+
+.mail{
+
+background:#2563EB;
+
+color:white;
+
+padding:10px 20px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.mail:hover{
+
+background:#1D4ED8;
+
+}
+
+.container{
+
+width:90%;
+
+margin:auto;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+
+gap:25px;
+
+padding-bottom:40px;
+
+}
+
+
+.card p{
+    color:#555;
+    font-size:15px;
+    margin:8px 0;
+}
+
+.card h3{
+    margin-top:15px;
+    color:#1E293B;
+}
+
+.card hr{
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+.profile{
+    text-align:center;
+}
+
+.resume,
+.mail{
+    display:inline-block;
+    margin-top:10px;
+    margin-right:10px;
+}
+
+.resume i,
+.mail i{
+    margin-right:6px;
+}
+
+.card i{
+    color:#2563EB;
+}

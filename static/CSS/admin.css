@@ -1,0 +1,155 @@
+.page-title{
+
+font-size:34px;
+
+font-weight:bold;
+
+margin-bottom:30px;
+
+color:#1E3A8A;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+margin-bottom:40px;
+
+}
+
+.card{
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:45px;
+
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+font-size:34px;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+font-size:17px;
+
+font-weight:600;
+
+}
+
+.blue{
+
+border-top:6px solid #2563EB;
+
+}
+
+.blue i{
+
+color:#2563EB;
+
+}
+
+.green{
+
+border-top:6px solid #10B981;
+
+}
+
+.green i{
+
+color:#10B981;
+
+}
+
+.orange{
+
+border-top:6px solid #F59E0B;
+
+}
+
+.orange i{
+
+color:#F59E0B;
+
+}
+
+.red{
+
+border-top:6px solid #EF4444;
+
+}
+
+.red i{
+
+color:#EF4444;
+
+}
+
+.purple{
+
+border-top:6px solid #8B5CF6;
+
+}
+
+.purple i{
+
+color:#8B5CF6;
+
+}
+
+.chart-card{
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.chart-card h2{
+
+margin-bottom:25px;
+
+color:#1E3A8A;
+
+}
+
+.chart-container{
+
+height:420px;
+
+}

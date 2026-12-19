@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    background: #f3f4f6;
+    min-height: 100vh;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   LEFT PANEL
+========================= */
+
+.left-panel {
+    width: 50%;
+    background: #111827;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    color: white;
+    text-align: center;
+}
+
+.left-panel h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.left-panel h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.left-panel p {
+    width: 430px;
+    font-size: 18px;
+    line-height: 30px;
+    margin-bottom: 35px;
+    color: #d1d5db;
+}
+
+.left-panel img {
+    width: 380px;
+}
+
+/* =========================
+   RIGHT PANEL
+========================= */
+
+.right-panel {
+    width: 50%;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+
+.login-card {
+    width: 430px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: #fee2e2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+}
+
+.logo i {
+    font-size: 36px;
+    color: #ef2b2d;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.login-card h2 {
+    text-align: center;
+    color: #17233c;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   INPUT GROUP
+========================= */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 62px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.input-box i:first-child {
+    width: 50px;
+    min-width: 50px;
+    text-align: center;
+    color: #ef2b2d;
+    font-size: 18px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 45px 0 10px;
+    font-size: 15px;
+    background: transparent;
+    color: #17233c;
+}
+
+.input-box:focus-within {
+    border-color: #ef2b2d;
+    box-shadow: 0 0 0 3px rgba(239, 43, 45, 0.10);
+}
+
+/* =========================
+   COMPANY SELECT BOX
+========================= */
+
+.company-select-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 62px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* Building icon */
+
+.company-select-box i {
+    width: 50px;
+    min-width: 50px;
+    text-align: center;
+    color: #ef2b2d;
+    font-size: 18px;
+}
+
+/* Select dropdown */
+
+.company-select-box select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: white;
+    color: #374151;
+    font-size: 15px;
+    padding: 0 40px 0 10px;
+    cursor: pointer;
+
+    appearance: auto;
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+}
+
+/* Focus */
+
+.company-select-box:focus-within {
+    border-color: #ef2b2d;
+    box-shadow: 0 0 0 3px rgba(239, 43, 45, 0.10);
+}
+
+/* Select option */
+
+.company-select-box select option {
+    padding: 12px;
+    color: #374151;
+    background: white;
+}
+
+/* Placeholder */
+
+.company-select-box select option:first-child {
+    color: #6b7280;
+}
+
+/* =========================
+   PASSWORD EYE
+========================= */
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #ef2b2d;
+    font-size: 18px;
+}
+
+.toggle-password:hover {
+    color: #dc2626;
+}
+
+/* =========================
+   REMEMBER / LINKS
+========================= */
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    cursor: pointer;
+}
+
+.remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ef2b2d;
+}
+
+.remember a {
+    text-decoration: none;
+    color: #ef2b2d;
+    font-weight: 600;
+}
+
+.remember a:hover {
+    color: #dc2626;
+    text-decoration: underline;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #ef2b2d;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(239, 43, 45, 0.25);
+}
+
+/* =========================
+   REGISTER LINK
+========================= */
+
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.register-link a {
+    text-decoration: none;
+    color: #ef2b2d;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    color: #dc2626;
+    text-decoration: underline;
+}
+
+/* =========================
+   EXTRA SELECT INSIDE INPUT
+========================= */
+
+.input-box select {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+}
+
+.input-box select option {
+    color: #374151;
+    background: white;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 40px 20px;
+    }
+
+    .left-panel h1 {
+        font-size: 38px;
+    }
+
+    .left-panel h2 {
+        font-size: 26px;
+    }
+
+    .left-panel p {
+        width: 100%;
+        max-width: 430px;
+    }
+
+    .left-panel img {
+        width: 280px;
+    }
+
+    .right-panel {
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+    }
+}

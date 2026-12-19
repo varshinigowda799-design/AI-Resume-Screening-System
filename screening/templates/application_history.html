@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application History</title>
+
+<link rel="stylesheet" href="{% static 'CSS/application_history.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <h1 style="color:red;">
+THIS IS MY APPLICATION HISTORY PAGE
+</h1>
+
+        <p>
+
+            Track all your job applications,
+            view application status and monitor
+            your recruitment progress.
+
+        </p>
+
+        <img src="{% static 'images/application.png' %}">
+
+    </div>
+
+    <div class="right-panel">
+
+        <div class="history-card">
+
+            <h2>
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                My Applications
+
+            </h2>
+            {% if messages %}
+    {% for message in messages %}
+        <div style="
+            background:#d4edda;
+            color:#155724;
+            padding:12px;
+            border-radius:8px;
+            margin-bottom:20px;
+            text-align:center;
+            font-weight:bold;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Job Title</th>
+
+                        <th>Company</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+{% for app in applications %}
+
+<tr>
+
+    <td style="color:#000; font-weight:bold;">
+        {{ app.job.job_title }}
+    </td>
+
+    <td style="color:#000;">
+        {{ app.job.company }}
+    </td>
+
+    <td style="color:#000;">
+        {{ app.applied_at|date:"d-m-Y" }}
+    </td>
+
+    <td>
+        <span class="pending">{{ app.status }}</span>
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="4">No Applications Found</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

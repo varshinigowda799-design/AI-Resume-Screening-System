@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Available Jobs</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:30px;
+background:#f4f6f9;
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+background:white;
+
+}
+
+th{
+
+background:#007bff;
+
+color:white;
+
+padding:12px;
+
+}
+
+td{
+
+padding:12px;
+
+border:1px solid #ddd;
+
+text-align:center;
+
+}
+
+.btn{
+
+background:green;
+
+color:white;
+
+padding:8px 15px;
+
+text-decoration:none;
+
+border-radius:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Available Jobs</h2>
+
+<table>
+
+<tr>
+
+<th>Job</th>
+
+<th>Company</th>
+
+<th>Location</th>
+
+<th>Salary</th>
+
+<th>Skills</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for job in jobs %}
+
+<tr>
+
+<td>{{ job.job_title }}</td>
+
+<td>{{ job.company }}</td>
+
+<td>{{ job.location }}</td>
+
+<td>{{ job.salary }}</td>
+
+<td>{{ job.skills }}</td>
+
+<td>
+
+<a href="{% url 'apply_job' job.id %}" class="btn">
+
+Apply
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

@@ -1,0 +1,831 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a 0%,
+            #1e3a8a 45%,
+            #2563eb 100%
+        );
+}
+
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
+.page-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT PANEL
+========================================================= */
+
+.left-panel {
+    width: 52%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px;
+
+    color: white;
+}
+
+
+.left-content {
+    width: 520px;
+
+    text-align: left;
+}
+
+
+/* Brand icon */
+
+.brand-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    font-size: 30px;
+}
+
+
+/* Heading */
+
+.left-content h1 {
+    font-size: 52px;
+
+    line-height: 1.1;
+
+    margin-bottom: 12px;
+
+    font-weight: 700;
+}
+
+
+.left-content h2 {
+    font-size: 30px;
+
+    margin-bottom: 22px;
+
+    font-weight: 600;
+
+    color: #dbeafe;
+}
+
+
+.left-content p {
+    max-width: 500px;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    color: #e0e7ff;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.feature-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.feature-list div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 16px;
+
+    color: #eff6ff;
+}
+
+
+.feature-list i {
+    color: #93c5fd;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   RIGHT PANEL
+========================================================= */
+
+.right-panel {
+    width: 48%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+========================================================= */
+
+.register-card {
+    width: 460px;
+
+    max-width: 100%;
+
+    padding: 38px;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.30);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.card-header {
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+
+.card-header h2 {
+    color: #1e3a8a;
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+}
+
+
+.card-header p {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   INPUT GROUP
+========================================================= */
+
+.input-group {
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #1e293b;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   NORMAL INPUT
+========================================================= */
+
+.input-box {
+    width: 100%;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    border: 1.5px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    transition: 0.25s;
+
+    overflow: hidden;
+}
+
+
+.input-box > i:first-child {
+    width: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #2563eb;
+
+    font-size: 16px;
+}
+
+
+.input-box input {
+    flex: 1;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    padding: 0 14px;
+
+    color: #1e293b;
+
+    font-size: 14px;
+}
+
+
+.input-box input::placeholder {
+    color: #94a3b8;
+}
+
+
+.input-box:focus-within {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+/* =========================================================
+   CUSTOM COMPANY DROPDOWN
+========================================================= */
+
+.custom-select {
+    position: relative;
+
+    width: 100%;
+
+    height: 48px;
+}
+
+
+/* Visible box */
+
+.select-display {
+    width: 100%;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    border: 1.5px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+    position: relative;
+
+    z-index: 20;
+}
+
+
+.select-display:hover {
+    border-color: #2563eb;
+}
+
+
+/* Left side */
+
+.select-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+.select-left > i {
+    color: #2563eb;
+
+    font-size: 16px;
+
+    width: 20px;
+
+    text-align: center;
+}
+
+
+#selectedCompany {
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+#selectedCompany.selected {
+    color: #1e293b;
+}
+
+
+/* Arrow */
+
+.select-arrow {
+    color: #2563eb;
+
+    font-size: 13px;
+
+    transition: transform 0.25s;
+
+    flex-shrink: 0;
+}
+
+
+.custom-select.open .select-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* Focus-like state */
+
+.custom-select.open .select-display {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+/* =========================================================
+   DROPDOWN OPTIONS
+========================================================= */
+
+.select-options {
+    position: absolute;
+
+    left: 0;
+
+    top: 54px;
+
+    width: 100%;
+
+    max-height: 240px;
+
+    overflow-y: auto;
+
+    padding: 6px;
+
+    background: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.18);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-5px);
+
+    transition: 0.2s;
+
+    z-index: 50;
+}
+
+
+.custom-select.open .select-options {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* Individual option */
+
+.select-option {
+    width: 100%;
+
+    min-height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border-radius: 7px;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+
+.select-option i {
+    width: 20px;
+
+    color: #2563eb;
+
+    text-align: center;
+}
+
+
+.select-option:hover {
+    background: #eff6ff;
+
+    color: #1d4ed8;
+}
+
+
+/* Hide original select */
+
+.custom-select select {
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+.password-box {
+    position: relative;
+}
+
+
+.password-box input {
+    padding-right: 48px;
+}
+
+
+.password-box .toggle-password {
+    position: absolute;
+
+    right: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: auto;
+
+    min-width: 0;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: 0.2s;
+}
+
+
+.password-box .toggle-password:hover {
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-message {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    padding: 11px 13px;
+
+    border-radius: 8px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    color: #b91c1c;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+========================================================= */
+
+.register-button {
+    width: 100%;
+
+    height: 48px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #2563eb
+        );
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+    box-shadow:
+        0 7px 18px rgba(37, 99, 235, 0.25);
+}
+
+
+.register-button i {
+    margin-right: 8px;
+}
+
+
+.register-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.35);
+}
+
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   LOGIN LINK
+========================================================= */
+
+.login-link {
+    margin-top: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+.login-link a {
+    margin-left: 5px;
+
+    color: #2563eb;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.login-link a:hover {
+    text-decoration: underline;
+
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   SCROLLBAR FOR DROPDOWN
+========================================================= */
+
+.select-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.select-options::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+
+    border-radius: 10px;
+}
+
+
+.select-options::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .page-container {
+        flex-direction: column;
+    }
+
+
+    .left-panel {
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 45px 25px;
+    }
+
+
+    .left-content {
+        text-align: center;
+    }
+
+
+    .brand-icon {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .left-content h1 {
+        font-size: 40px;
+    }
+
+
+    .left-content h2 {
+        font-size: 25px;
+    }
+
+
+    .left-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .feature-list {
+        align-items: center;
+    }
+
+
+    .right-panel {
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 35px 20px 50px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .left-panel {
+        padding: 35px 20px;
+    }
+
+
+    .left-content h1 {
+        font-size: 32px;
+    }
+
+
+    .left-content h2 {
+        font-size: 21px;
+    }
+
+
+    .left-content p {
+        font-size: 15px;
+
+        line-height: 1.6;
+    }
+
+
+    .register-card {
+        padding: 27px 20px;
+
+        border-radius: 16px;
+    }
+
+
+    .card-header h2 {
+        font-size: 21px;
+    }
+
+}
