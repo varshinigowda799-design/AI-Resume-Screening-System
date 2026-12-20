@@ -1,0 +1,184 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+        }
+
+        header {
+            background: #10264e;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.06);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fff0d9;
+            color: #8a5100;
+            font-size: 13px;
+        }
+
+        .answer {
+            background: #f3f6fc;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .muted {
+            color: #64718a;
+        }
+
+        h2 {
+            color: #173766;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            background: #173766;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .dashboard-btn:hover {
+            background: #254d85;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 25px 0 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Assessment Results</h1>
+    <p>Your skill assessment summary</p>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>{{ assessment.skill.name }} Assessment</h2>
+
+        <p>
+            <strong>Assessment Status:</strong>
+            {{ assessment.status|title }}
+        </p>
+
+        {% if already_completed %}
+
+            <p class="muted">
+                This assessment has already been completed or cancelled.
+            </p>
+
+        {% else %}
+
+            <p>
+                <strong>Questions:</strong>
+                {{ assessment.total_questions }}
+            </p>
+
+            <p>
+                <strong>Answers requiring manual review:</strong>
+                {{ manual_review_count }}
+            </p>
+
+            {% if manual_review_count > 0 %}
+                <span class="status">Awaiting human review</span>
+            {% else %}
+                <span class="status">Evaluation status pending verification</span>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    {% for item in responses %}
+
+        <div class="card">
+
+            <h3>Question {{ forloop.counter }}</h3>
+
+            <p>{{ item.question.question_text }}</p>
+
+            <div class="answer">
+                <strong>Your Answer:</strong>
+                <p>{{ item.response_text|default:"No answer submitted" }}</p>
+            </div>
+
+            <p>
+                <strong>Evaluation:</strong>
+                {{ item.get_evaluation_status_display }}
+            </p>
+
+            <p class="muted">
+                {{ item.evaluation_explanation }}
+            </p>
+
+            {% if item.awarded_marks != None %}
+                <p>
+                    <strong>Marks:</strong>
+                    {{ item.awarded_marks }} / {{ item.question.max_marks }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+    <div class="card">
+        <p class="muted">
+            Assessment results are intended to support skill development.
+            They are not a final judgement of a candidate's professional ability.
+        </p>
+    </div>
+
+    <!-- Back to Candidate Dashboard -->
+    <div class="button-container">
+        <a href="{% url 'candidate_dashboard' %}" class="dashboard-btn">
+            <i class="fa fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>
+```

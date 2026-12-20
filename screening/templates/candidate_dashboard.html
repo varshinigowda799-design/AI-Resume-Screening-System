@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,208 +6,684 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Candidate Dashboard</title>
 
     <link rel="stylesheet" href="{% static 'CSS/dashboard.css' %}">
+
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Common Sections */
+
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            width: 100%;
+        }
+
+        .dashboard-section h2 {
+            color: #173766;
+        }
+
+        /* Dashboard Statistics */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .cards .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        .cards .card i {
+            font-size: 28px;
+            color: #2875d0;
+        }
+
+        .cards .card h2 {
+            color: #173766;
+            margin: 12px 0 5px;
+        }
+
+        /* Action Cards */
+
+        .action-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .action-card {
+            background: white;
+            padding: 22px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .action-section .action-card {
+            margin: 0;
+        }
+
+        .action-card > i {
+            font-size: 28px;
+            color: #2875d0;
+        }
+
+        .action-card h3 {
+            color: #173766;
+        }
+
+        .action-card a,
+        .apply-mini {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 16px;
+            background: #2875d0;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-card a:hover,
+        .apply-mini:hover {
+            background: #173766;
+        }
+
+        /* Career Growth */
+
+        .mobility-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            width: 100%;
+        }
+
+        .mobility-section h2 {
+            color: #173766;
+        }
+
+        .mobility-card {
+            background: #f5f7fc;
+            padding: 20px;
+            margin-top: 18px;
+            border-radius: 10px;
+            border-left: 4px solid #2875d0;
+            width: 100%;
+        }
+
+        .mobility-score {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .mobility-progress {
+            height: 10px;
+            background: #dfe5ef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 18px;
+        }
+
+        .mobility-progress div {
+            height: 100%;
+            background: #2875d0;
+        }
+
+        .mobility-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .matched {
+            background: #e1f5e9;
+            color: #176b3a;
+        }
+
+        .missing {
+            background: #fff0d9;
+            color: #8a5100;
+        }
+
+        .mobility-learning {
+            background: #edf3ff;
+            padding: 20px;
+            margin-top: 22px;
+            border-radius: 10px;
+        }
+
+        .learning-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #2875d0;
+            color: white;
+            min-width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .learning-step p {
+            margin: 5px 0;
+        }
+
+        .mobility-note {
+            color: #64718a;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* Assessment */
+
+        .assessment-card {
+            background: #f5f7fc;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2875d0;
+        }
+
+        .assessment-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e5edfa;
+            color: #174b8a;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .assessment-info {
+            color: #64718a;
+            font-size: 13px;
+        }
+
+        .empty-message {
+            background: #f5f7fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard-section,
+            .mobility-section {
+                padding: 17px;
+            }
+
+            .learning-step {
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Sidebar -->
+    <!-- SIDEBAR -->
 
-<div class="sidebar">
+    <div class="sidebar">
 
-    <h2>AI Resume</h2>
+        <h2>AI Resume</h2>
 
-    <a href="{% url 'candidate_dashboard' %}">
-        <i class="fa fa-home"></i> Dashboard
-    </a>
+        <a href="{% url 'candidate_dashboard' %}">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
 
-    <a href="{% url 'candidate_profile' %}">
-        <i class="fa fa-user"></i> Profile
-    </a>
+        <a href="{% url 'candidate_profile' %}">
+            <i class="fa fa-user"></i> Profile
+        </a>
 
-    <a href="{% url 'upload_resume' %}">
-        <i class="fa fa-upload"></i> Upload Resume
-    </a>
+        <a href="{% url 'upload_resume' %}">
+            <i class="fa fa-upload"></i> Upload Resume
+        </a>
 
-    <a href="{% url 'available_jobs' %}">
-        <i class="fa fa-briefcase"></i> Available Jobs
-    </a>
+        <a href="{% url 'available_jobs' %}">
+            <i class="fa fa-briefcase"></i> Available Jobs
+        </a>
 
-    <a href="{% url 'application_history' %}">
-        <i class="fa fa-history"></i> My Applications
-    </a>
+        <a href="{% url 'application_history' %}">
+            <i class="fa fa-history"></i> My Applications
+        </a>
 
-    <a href="{% url 'candidate_logout' %}">
-        <i class="fa fa-sign-out-alt"></i> Logout
-    </a>
+        <a href="{% url 'candidate_dashboard' %}?section=career">
+            <i class="fas fa-chart-line"></i> Career Growth & Skills
+        </a>
 
-</div>
+        <a href="{% url 'candidate_dashboard' %}?section=assessment">
+            <i class="fas fa-clipboard-check"></i> Skill Assessment
+        </a>
 
-<!-- Main -->
+        <a href="{% url 'start_mock_interview' %}">
+        <i class="fas fa-comments"></i> AI Mock Interview
+        </a>
 
-<div class="main">
+        <a href="{% url 'resume_improvement' %}">
+        <i class="fas fa-file-alt"></i>Resume Improvement
+        </a>
 
-    <div class="topbar">
-
-        <h1>Candidate Dashboard</h1>
-
-        <div class="profile">
-            <i class="fa fa-user-circle"></i>
-            <span>Welcome {{ candidate.full_name }}</span>
-        </div>
-
-    </div>
-
-    <!-- Cards -->
-
-    <div class="cards">
-
-        <div class="card">
-            <i class="fa fa-file-alt"></i>
-            <h2>92%</h2>
-            <p>Resume Score</p>
-        </div>
-
-        <div class="card">
-            <i class="fa fa-briefcase"></i>
-            <h2>8</h2>
-            <p>Applications</p>
-        </div>
-
-        <div class="card">
-            <i class="fa fa-check-circle"></i>
-            <h2>3</h2>
-            <p>Shortlisted</p>
-        </div>
-
-        <div class="card">
-            <i class="fa fa-calendar"></i>
-            <h2>2</h2>
-            <p>Interviews</p>
-        </div>
+        <a href="{% url 'candidate_logout' %}">
+            <i class="fa fa-sign-out-alt"></i> Logout
+        </a>
 
     </div>
 
-    <!-- Action Cards -->
 
-    <div class="action-section">
+    <!-- MAIN CONTENT -->
 
-        <div class="action-card">
+    <div class="main">
 
-            <i class="fa fa-upload"></i>
+        <!-- TOPBAR -->
 
-            <h3>Upload Resume</h3>
+        <div class="topbar">
 
-            <p>Upload your latest resume.</p>
+            <h1>
+                {% if active_section == "career" %}
+                    Career Growth & Skills
+                {% elif active_section == "assessment" %}
+                    Skill Assessment
+                {% else %}
+                    Candidate Dashboard
+                {% endif %}
+            </h1>
 
-            <a href="{% url 'upload_resume' %}">
-                Open
-            </a>
-
-        </div>
-
-        <div class="action-card">
-
-            <i class="fa fa-user-edit"></i>
-
-            <h3>Profile</h3>
-
-            <p>Update your profile.</p>
-
-            <a href="{% url 'candidate_profile' %}">
-                Open
-            </a>
+            <div class="profile">
+                <i class="fa fa-user-circle"></i>
+                <span>Welcome {{ candidate.full_name }}</span>
+            </div>
 
         </div>
 
-        
 
-        <div class="action-card">
+        <!-- CAREER GROWTH PAGE -->
 
-            <i class="fa fa-history"></i>
+        {% if active_section == "career" %}
 
-            <h3>My Applications</h3>
+            <div class="mobility-section">
 
-            <p>Check your application history.</p>
+                <h2>
+                    <i class="fa fa-chart-line"></i>
+                    Career Growth & Skill Improvement
+                </h2>
 
-            <a href="{% url 'application_history' %}">
-                View
-            </a>
+                <p>
+                    Discover suitable career roles and identify skills
+                    you can improve.
+                </p>
 
-        </div>
+                {% if mobility_recommendations %}
 
-        <div class="action-card">
+                    {% for item in mobility_recommendations %}
 
-            <i class="fa fa-robot"></i>
+                        <div class="mobility-card">
 
-            <h3>AI Resume Analysis</h3>
+                            <h3>{{ item.role.title }}</h3>
 
-            <p>Analyze your uploaded resume.</p>
+                            <div class="mobility-score">
+                                <strong>Skill Match</strong>
+                                <strong>{{ item.evidence_coverage }}%</strong>
+                            </div>
 
-            <a href="{% url 'resume_analysis' %}">
-                Analyze
-            </a>
+                            <div class="mobility-progress">
+                                <div style="width:{{ item.evidence_coverage }}%;"></div>
+                            </div>
 
-        </div>
+                            <p><strong>Skills Found:</strong></p>
 
-    </div>
-    <div class="action-card">
+                            {% for skill in item.matched_skills %}
 
-    <i class="fa fa-briefcase"></i>
+                                <span class="mobility-tag matched">
+                                    {{ skill }}
+                                </span>
 
-    <h3>Available Jobs</h3>
+                            {% empty %}
 
-    <p>Browse and apply for jobs.</p>
+                                <p>No matching skills found.</p>
 
-    <a href="{% url 'available_jobs' %}" class="btn">
-        View All Jobs
-    </a>
+                            {% endfor %}
 
-    <hr style="margin:20px 0;">
+                            <p><strong>Skills to Improve:</strong></p>
 
-    <h4>Latest Jobs</h4>
+                            {% for skill in item.missing_skills %}
 
-    {% if jobs %}
+                                <span class="mobility-tag missing">
+                                    {{ skill }}
+                                </span>
 
-        {% for job in jobs|slice:":3" %}
+                            {% empty %}
 
-        <div class="mini-job">
+                                <p>All listed skills matched!</p>
 
-            <strong>{{ job.job_title }}</strong><br>
+                            {% endfor %}
 
-            <small><b>Company:</b> {{ job.company }}</small><br>
+                            <p class="mobility-note">
+                                Evidence quality: {{ item.evidence_quality }}%
+                            </p>
 
-            <small><b>Location:</b> {{ job.location }}</small><br>
+                        </div>
 
-            <small><b>Salary:</b> {{ job.salary }}</small><br>
+                    {% endfor %}
 
-            {% if job.id %}
-                <a href="{% url 'apply_job' job.id %}" class="apply-mini">
-                    Apply Now
+                {% else %}
+
+                    <div class="mobility-card">
+
+                        <h3>No Career Recommendations Yet</h3>
+
+                        <p>
+                            Upload your resume to receive career
+                            recommendations and skill improvement suggestions.
+                        </p>
+
+                        <a href="{% url 'upload_resume' %}" class="apply-mini">
+                            Upload Resume
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- LEARNING PATH -->
+
+                <div class="mobility-learning">
+
+                    <h3>
+                        <i class="fa fa-graduation-cap"></i>
+                        Your Recommended Learning Path
+                    </h3>
+
+                    <p>
+                        Develop these skills to improve your career opportunities.
+                    </p>
+
+                    {% for step in learning_path %}
+
+                        <div class="learning-step">
+
+                            <span class="step-number">
+                                {{ forloop.counter }}
+                            </span>
+
+                            <div>
+
+                                <strong>{{ step.skill }}</strong>
+
+                                <p>
+                                    Target Role: {{ step.role_title }}
+                                </p>
+
+                                <p>{{ step.reason }}</p>
+
+                                <small>{{ step.priority }} Priority</small>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>No additional learning steps available.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+        <!-- SKILL ASSESSMENT PAGE -->
+
+        {% elif active_section == "assessment" %}
+
+            <div class="mobility-section">
+
+                <h2>
+                    <i class="fa fa-clipboard-check"></i>
+                    My Skill Assessments
+                </h2>
+
+                <p>
+                    Test your knowledge of the skills mentioned in your resume.
+                </p>
+
+                {% for assessment in skill_assessments %}
+
+                    <div class="assessment-card">
+
+                        <h3>
+                            {{ assessment.skill.name }}
+                        </h3>
+
+                        <p>
+                            Total Questions:
+                            {{ assessment.total_questions }}
+                        </p>
+
+                        <p>
+                            Status:
+                            <span class="assessment-status">
+                                {{ assessment.get_status_display }}
+                            </span>
+                        </p>
+
+                        {% if assessment.status == "in_progress" %}
+
+                            <a href="{% url 'take_skill_assessment' assessment.id %}"
+                               class="apply-mini">
+                                <i class="fa fa-play"></i>
+                                Start / Continue Assessment
+                            </a>
+
+                        {% elif assessment.status == "completed" %}
+
+                            <a href="{% url 'assessment_result' assessment.id %}"
+                               class="apply-mini">
+                                <i class="fa fa-eye"></i>
+                                View Assessment Result
+                            </a>
+
+                        {% elif assessment.status == "cancelled" %}
+
+                            <p class="assessment-info">
+                                This assessment has been cancelled.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-message">
+
+                        <h3>No Assessments Available</h3>
+
+                        <p>
+                            Skill assessments will appear here when
+                            they are assigned to your profile.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+                <p class="mobility-note">
+                    Assessment results are supporting evidence.
+                    They do not independently determine a candidate's
+                    actual skill proficiency or hiring suitability.
+                </p>
+
+            </div>
+
+
+        <!-- NORMAL CANDIDATE DASHBOARD -->
+
+        {% else %}
+
+
+            <!-- DASHBOARD STATISTICS -->
+
+            <div class="cards">
+
+                <div class="card">
+                    <i class="fa fa-file-alt"></i>
+                    <h2>92%</h2>
+                    <p>Resume Score</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa fa-briefcase"></i>
+                    <h2>8</h2>
+                    <p>Applications</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa fa-check-circle"></i>
+                    <h2>3</h2>
+                    <p>Shortlisted</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa fa-calendar"></i>
+                    <h2>2</h2>
+                    <p>Interviews</p>
+                </div>
+
+            </div>
+
+
+            <!-- ACTION CARDS -->
+
+            <div class="action-section">
+
+                <div class="action-card">
+                    <i class="fa fa-upload"></i>
+                    <h3>Upload Resume</h3>
+                    <p>Upload your latest resume.</p>
+                    <a href="{% url 'upload_resume' %}">Open</a>
+                </div>
+
+                <div class="action-card">
+                    <i class="fa fa-user-edit"></i>
+                    <h3>Profile</h3>
+                    <p>Update your profile.</p>
+                    <a href="{% url 'candidate_profile' %}">Open</a>
+                </div>
+
+                <div class="action-card">
+                    <i class="fa fa-history"></i>
+                    <h3>My Applications</h3>
+                    <p>Check your application history.</p>
+                    <a href="{% url 'application_history' %}">View</a>
+                </div>
+
+                <div class="action-card">
+                    <i class="fa fa-robot"></i>
+                    <h3>AI Resume Analysis</h3>
+                    <p>Analyze your uploaded resume.</p>
+                    <a href="{% url 'resume_analysis' %}">Analyze</a>
+                </div>
+
+                <div class="action-card">
+                    <i class="fa fa-chart-line"></i>
+                    <h3>Career Growth</h3>
+                    <p>Explore career roles and missing skills.</p>
+                    <a href="{% url 'candidate_dashboard' %}?section=career">
+                        Explore
+                    </a>
+                </div>
+
+                <div class="action-card">
+                    <i class="fa fa-clipboard-check"></i>
+                    <h3>Skill Assessments</h3>
+                    <p>Test your knowledge and view assessment results.</p>
+                    <a href="{% url 'candidate_dashboard' %}?section=assessment">
+                        View Assessments
+                    </a>
+                </div>
+
+                <div class="action-card">
+                <i class="fa fa-comments"></i>
+                <h3>AI Mock Interview</h3>
+                <p>Practice technical, behavioral and situational interview questions.</p>
+                <a href="{% url 'start_mock_interview' %}">
+                Start Interview
                 </a>
-            {% else %}
-                <span style="color:red;">Job ID Missing</span>
-            {% endif %}
+                </div>
 
-        </div>
+                <div class="action-card">
+                <i class="fas fa-file-alt"></i>
+                <h3>Resume Improvement Assistant</h3>
+                <p>Analyze your resume, identify missing sections and get improvement suggestions.</p>
+                <a href="{% url 'resume_improvement' %}">
+                Improve My Resume
+                </a>
+                </div>
 
-        {% endfor %}
+            </div>
 
-    {% else %}
 
-        <p>No jobs available.</p>
+            <!-- AVAILABLE JOBS -->
 
-    {% endif %}
+            <div class="action-card">
 
-</div>
+                <i class="fa fa-briefcase"></i>
 
-   
+                <h3>Available Jobs</h3>
 
-</div>
+                <p>
+                    Explore the latest job opportunities and apply.
+                </p>
+
+                <a href="{% url 'available_jobs' %}" class="btn">
+                    View All Jobs
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+    </div>
 
 </body>
 </html>

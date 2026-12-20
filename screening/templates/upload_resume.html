@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -11,13 +12,62 @@
     <link rel="stylesheet" href="{% static 'CSS/upload_resume.css' %}">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .message {
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .message.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .message.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .upload-box {
+            cursor: pointer;
+        }
+
+        #file-name {
+            word-break: break-word;
+        }
+
+        .upload-button {
+            cursor: pointer;
+        }
+
+        .upload-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
 
 </head>
 
 <body>
 
 <div class="container">
+
+    <!-- LEFT PANEL -->
 
     <div class="left-panel">
 
@@ -29,9 +79,13 @@
             suitable job opportunities.
         </p>
 
-        <img src="{% static 'images/upload_resume.png' %}" alt="Resume">
+        <img src="{% static 'images/upload_resume.png' %}"
+             alt="Resume">
 
     </div>
+
+
+    <!-- RIGHT PANEL -->
 
     <div class="right-panel">
 
@@ -45,7 +99,27 @@
 
             <p>Select your resume file.</p>
 
-            <form method="POST" enctype="multipart/form-data">
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- UPLOAD FORM -->
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  id="resume-upload-form">
 
                 {% csrf_token %}
 
@@ -59,17 +133,22 @@
 
                 </label>
 
+
                 <input
                     type="file"
                     id="resume"
                     name="resume"
                     accept=".pdf,.docx"
                     required
-                    hidden>
+                    hidden
+                >
 
                 <br><br>
 
-                <button type="submit">
+
+                <button type="submit"
+                        class="upload-button"
+                        id="upload-button">
 
                     <i class="fa-solid fa-upload"></i>
 
@@ -79,10 +158,13 @@
 
             </form>
 
+
             {% if success %}
-                <p style="color:green;margin-top:15px;">
+
+                <p style="color:green; margin-top:15px;">
                     {{ success }}
                 </p>
+
             {% endif %}
 
         </div>
@@ -91,16 +173,55 @@
 
 </div>
 
+
 <script>
 
 const resumeInput = document.getElementById("resume");
+
 const fileName = document.getElementById("file-name");
 
-resumeInput.addEventListener("change", function(){
+const uploadForm = document.getElementById("resume-upload-form");
 
-    if(this.files.length > 0){
-        fileName.innerHTML = this.files[0].name;
+const uploadButton = document.getElementById("upload-button");
+
+
+// Display selected filename
+
+resumeInput.addEventListener("change", function() {
+
+    if (this.files.length > 0) {
+
+        const selectedFile = this.files[0];
+
+        fileName.textContent = selectedFile.name;
+
+    } else {
+
+        fileName.textContent = "Click here to choose your resume";
+
     }
+
+});
+
+
+// Prevent multiple submissions
+
+uploadForm.addEventListener("submit", function(event) {
+
+    if (!resumeInput.files.length) {
+
+        event.preventDefault();
+
+        alert("Please select your resume first.");
+
+        return;
+
+    }
+
+    uploadButton.disabled = true;
+
+    uploadButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Uploading...';
 
 });
 

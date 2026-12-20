@@ -24,6 +24,8 @@ urlpatterns = [
     path('', include('dashboard.urls')),
     path('candidate/', include('screening.urls')),
     path('recruiter/', include('recruiters.urls')),
+    path('career-mobility/', include('career_mobility.urls')),
+    path('career-growth/', include('career_mobility.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,

@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Take Mock Interview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+        }
+
+        header {
+            background: #10264e;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.06);
+            margin-bottom: 22px;
+        }
+
+        .question {
+            border: 1px solid #dce4f0;
+            padding: 20px;
+            border-radius: 9px;
+            margin-top: 20px;
+        }
+
+        .question h3 {
+            color: #173c70;
+            line-height: 1.5;
+        }
+
+        .type {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #245b9d;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 13px;
+            text-transform: capitalize;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 13px;
+            border: 1px solid #ccd5e3;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            margin-top: 12px;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #2875d0;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #1759a5;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .muted {
+            color: #64718a;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #fff8e8;
+            color: #805b12;
+            padding: 13px;
+            border-radius: 7px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Mock Interview</h1>
+    <p>Answer each question carefully.</p>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>{{ interview.target_role }} Interview</h2>
+
+        <p class="muted">
+            Difficulty: {{ interview.difficulty|title }}
+        </p>
+
+        <p class="muted">
+            Total Questions: {{ questions|length }}
+        </p>
+
+        <div class="warning">
+            Please answer all questions before submitting your interview.
+            Your answers will be evaluated using the current prototype's
+            evaluation method.
+        </div>
+
+        {% if error_message %}
+            <div class="error" style="margin-top: 18px;">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for question in questions %}
+
+                <div class="question">
+
+                    <span class="type">
+                        {{ question.question_type }}
+                    </span>
+
+                    <h3>
+                        Question {{ forloop.counter }}:
+                        {{ question.question_text }}
+                    </h3>
+
+                    <textarea
+                        name="question_{{ question.id }}"
+                        placeholder="Type your answer here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">
+                Submit Mock Interview
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

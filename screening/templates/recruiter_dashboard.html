@@ -63,6 +63,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 <i class="fa fa-file"></i> Applications
 </a>
 
+<a href="#mock-interview-results">
+<i class="fa fa-comments"></i> Mock Interviews
+</a>
+
 <a href="{% url 'recruiter_login' %}">
 <i class="fa fa-right-from-bracket"></i> Logout
 </a>
@@ -191,6 +195,94 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 <div class="chart-box">
 
 <canvas id="chart"></canvas>
+
+</div>
+
+<!-- Mock Interview Results -->
+
+<div class="chart-box">
+
+    <h2>
+        <i class="fa fa-comments"></i>
+        Candidate Mock Interview Results
+    </h2>
+
+    {% if mock_interviews %}
+
+    <div style="overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Target Role</th>
+                    <th>Difficulty</th>
+                    <th>Status</th>
+                    <th>Score</th>
+                    <th>Questions & Answers</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for interview in mock_interviews %}
+
+                <tr>
+                    <td>{{ interview.candidate.full_name }}</td>
+
+                    <td>{{ interview.target_role }}</td>
+
+                    <td>{{ interview.get_difficulty_display }}</td>
+
+                    <td>{{ interview.get_status_display }}</td>
+
+                    <td>
+                        {% if interview.score != None %}
+                            {{ interview.score|floatformat:2 }}%
+                        {% else %}
+                            Manual Review / Not Available
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% for question in interview.questions.all %}
+
+                            <p><strong>Q{{ question.order }}:</strong>
+                            {{ question.question_text }}</p>
+
+                            {% if question.answer %}
+                                <p><strong>Answer:</strong>
+                                {{ question.answer.answer_text }}</p>
+
+                                <p><strong>Feedback:</strong>
+                                {{ question.answer.feedback|default:"No feedback available" }}</p>
+
+                                <p><strong>Evaluation:</strong>
+                                {{ question.answer.get_evaluation_status_display }}</p>
+                            {% else %}
+                                <p>No answer submitted.</p>
+                            {% endif %}
+
+                            <hr>
+
+                        {% endfor %}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No mock interview records are available for your company's applicants yet.</p>
+
+    {% endif %}
 
 </div>
 

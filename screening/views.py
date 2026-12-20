@@ -36,6 +36,13 @@ from recruiters.models import Job, Company
 from screening.models import Candidate, Application
 from .skill_extractor import extract_skills
 from .matcher import calculate_match
+from career_mobility.services.evidence_extractor import extract_skill_evidence
+from career_mobility.services.role_matcher import recommend_roles
+from career_mobility.models import (
+    Skill,
+    SkillAssessment,
+    CandidateSkillEvidence,
+)
 
 
 
@@ -139,30 +146,90 @@ def candidate_logout(request):
 
 
 # Candidate Dashboard
+
+
+
+
 def candidate_dashboard(request):
 
     candidate_id = request.session.get("candidate_id")
 
+    # Check candidate login
     if not candidate_id:
         return redirect("candidate_login")
 
-    candidate = Candidate.objects.get(id=candidate_id)
+    # Get candidate details
+    candidate = get_object_or_404(Candidate, id=candidate_id)
 
+    # Get candidate skill assessments
+    skill_assessments = SkillAssessment.objects.filter(
+        candidate=candidate
+    ).select_related("skill").order_by("-created_at")
+
+    # Get available jobs
     jobs = Job.objects.all().order_by("-created_at")
 
+    # Identify selected dashboard section
+    active_section = request.GET.get("section", "overview")
+
+    # Career Mobility Engine
+    mobility_recommendations = []
+    learning_path = []
+
+    try:
+        mobility_recommendations = recommend_roles(
+            candidate,
+            limit=3
+        )
+
+        for recommendation in mobility_recommendations:
+
+            role = recommendation["role"]
+
+            for skill_name in recommendation["missing_skills"]:
+
+                learning_path.append({
+                    "skill": skill_name,
+                    "role_title": role.title,
+                    "reason": (
+                        "Develop this skill to improve your "
+                        "match for " + role.title
+                    ),
+                    "priority": "High"
+                })
+
+    except Exception as e:
+        print("Career Mobility Error:", e)
+
+    # Dashboard context
     context = {
         "candidate": candidate,
         "jobs": jobs,
+        "mobility_recommendations": mobility_recommendations,
+        "learning_path": learning_path[:10],
+        "skill_assessments": skill_assessments,
+        "active_section": active_section,
     }
 
-    return render(request, "candidate_dashboard.html", context)
+    return render(
+        request,
+        "candidate_dashboard.html",
+        context
+    )
+
+
+
+
+
 
 def candidate_profile(request):
 
     candidate_id = request.session.get("candidate_id")
+
     if not candidate_id:
         return redirect("candidate_login")
-    candidate = Candidate.objects.get(id=candidate_id)
+
+    candidate = get_object_or_404(Candidate, id=candidate_id)
 
     if request.method == "POST":
 
@@ -177,6 +244,8 @@ def candidate_profile(request):
 
         candidate.save()
 
+        messages.success(request, "Profile updated successfully.")
+
         return redirect("candidate_profile")
 
     return render(
@@ -184,6 +253,7 @@ def candidate_profile(request):
         "candidate_profile.html",
         {"candidate": candidate},
     )
+
 
 
 
@@ -227,6 +297,8 @@ def extract_resume_text(file):
 # Resume Upload
 
 # Resume Upload
+
+
 def upload_resume(request):
 
     candidate_id = request.session.get("candidate_id")
@@ -284,12 +356,41 @@ def upload_resume(request):
 
             candidate.save(update_fields=["resume", "skills"])
 
-            # Step 5: Get all jobs
+            # Step 5: Save evidence for extracted skills
+            for skill_name in extracted_skills:
+
+                skill, created = Skill.objects.get_or_create(
+                    name=skill_name
+                )
+
+                CandidateSkillEvidence.objects.update_or_create(
+                    candidate=candidate,
+                    skill=skill,
+                    evidence_type="resume_claim",
+                    defaults={
+                        "evidence_text": (
+                            "This skill was detected automatically "
+                            "in the uploaded resume."
+                        ),
+                        "evidence_source": resume.name,
+                        "verification_status": "unreviewed",
+                        "confidence": 0.25,
+                    }
+                )
+
+            # Step 5.1: Extract detailed evidence
+            evidence_summary = extract_skill_evidence(
+                candidate,
+                resume_text,
+                source_name=resume.name
+            )
+
+            # Step 6: Get all jobs
             jobs = Job.objects.all()
 
             recommendations = []
 
-            # Step 6: Match extracted skills with job skills
+            # Step 7: Match extracted skills with job skills
             for job in jobs:
 
                 score = calculate_match(
@@ -304,20 +405,21 @@ def upload_resume(request):
                         "score": score
                     })
 
-            # Step 7: Sort by highest matching score
+            # Step 8: Sort by highest matching score
             recommendations.sort(
                 key=lambda item: item["score"],
                 reverse=True
             )
 
-            # Step 8: Display recommended jobs and skills
+            # Step 9: Display recommended jobs and skills
             return render(
                 request,
                 "recommended_jobs.html",
                 {
                     "candidate": candidate,
                     "recommendations": recommendations,
-                    "extracted_skills": extracted_skills
+                    "extracted_skills": extracted_skills,
+                    "evidence_summary": evidence_summary,
                 }
             )
 
@@ -329,6 +431,8 @@ def upload_resume(request):
             )
 
     return render(request, "upload_resume.html")
+
+
 
 
 
@@ -605,7 +709,10 @@ def candidate_jobs(request):
 # Apply for Job
 
 
+
 def apply_job(request, job_id):
+
+    import re
 
     candidate_id = request.session.get("candidate_id")
 
@@ -613,7 +720,6 @@ def apply_job(request, job_id):
         return redirect("candidate_login")
 
     candidate = get_object_or_404(Candidate, id=candidate_id)
-
     job = get_object_or_404(Job, id=job_id)
 
     if request.method != "POST":
@@ -629,14 +735,12 @@ def apply_job(request, job_id):
             request,
             "You have already applied for this job."
         )
-
         return redirect("available_jobs")
 
-    # Check whether a new resume was uploaded
+    # Accept a newly uploaded resume
     resume = request.FILES.get("resume")
 
     if resume:
-
         extension = os.path.splitext(resume.name)[1].lower()
 
         if extension not in [".pdf", ".docx"]:
@@ -647,87 +751,189 @@ def apply_job(request, job_id):
             return redirect("available_jobs")
 
         candidate.resume = resume
-        candidate.save()
+        candidate.save(update_fields=["resume"])
 
-    # Check whether candidate has a saved resume
+    # Check saved resume
     if not candidate.resume:
-
         messages.error(
             request,
             "Please upload your resume before applying."
         )
-
         return redirect("upload_resume")
 
     try:
-
-        # Extract text from saved resume
+        # Extract resume text
         candidate.resume.open("rb")
 
-        resume_text = extract_resume_text(candidate.resume)
+        try:
+            resume_text = extract_resume_text(candidate.resume)
+        finally:
+            candidate.resume.close()
 
-        if not resume_text.strip():
-
+        if not resume_text or not resume_text.strip():
             messages.error(
                 request,
                 "Could not extract text from your resume."
             )
-
             return redirect("available_jobs")
 
-        # Calculate matching percentage
-        match_score = calculate_match(
-            candidate.skills or "",
-            job.skills or ""
-            )
+        # Extract skills from the latest resume
+        extracted_skills = extract_skills(resume_text)
+
+        if extracted_skills:
+            candidate.skills = ", ".join(extracted_skills)
+            candidate.save(update_fields=["skills"])
+
+               # Advanced explainable resume matching
+        from .matcher import advanced_resume_match
+
+        screening_analysis = advanced_resume_match(
+            candidate,
+            job,
+            resume_text
+        )
+
+        # Save overall score as an integer
+        match_score = round(
+            screening_analysis["overall_score"]
+        )
+
+        # Get matched and missing skills
+        matched_skills = screening_analysis["matched_skills"]
+
+        missing_skill_names = screening_analysis["missing_skills"]
+
+        missing_skill_names = [
+            job_skill_map[skill] for skill in missing_skills]
+
+        # Use the results from the advanced explainable matcher
+        matched_skills = screening_analysis["matched_skills"]
+        missing_skill_names = screening_analysis["missing_skills"]
+
+        # Convert skill text into comparable lists
+        candidate_skill_list = [
+            skill.strip()
+            for skill in re.split(r"[,;\n|]+", candidate.skills or "")
+            if skill.strip()
+        ]
+
+        job_skill_list = [
+            skill.strip()
+            for skill in re.split(r"[,;\n|]+", job.skills or "")
+            if skill.strip()
+        ]
+
+        candidate_skill_map = {
+            skill.lower(): skill for skill in candidate_skill_list
+        }
+
+        job_skill_map = {
+            skill.lower(): skill for skill in job_skill_list
+        }
+
+        matched_skills = [
+            candidate_skill_map[skill]
+            for skill in job_skill_map
+            if skill in candidate_skill_map
+        ]
+
+        missing_skills = [
+            skill
+            for skill in job_skill_map
+            if skill not in candidate_skill_map
+        ]
+
+        missing_skill_names = [
+            job_skill_map[skill] for skill in missing_skills
+        ]
 
     except Exception as e:
-
         messages.error(
             request,
             f"Resume processing failed: {str(e)}"
         )
-
         return redirect("available_jobs")
 
-    # Save ATS score
+    # Determine application recommendation
     ats_score = match_score
 
-    # Set recommendation and application status
     if match_score >= 70:
-
         recommendation = "Recommended"
         status = "Shortlisted"
 
     elif match_score >= 60:
-
         recommendation = "Review"
         status = "Review"
 
     else:
+        recommendation = "Improvement Required"
+        status = "Review"
 
-        recommendation = "Not Recommended"
-        status = "Rejected"
-
-    # Save application
-    Application.objects.create(
+    # Save application without automatically rejecting
+    application = Application.objects.create(
         candidate=candidate,
         job=job,
         status=status,
         match_score=match_score,
         ats_score=ats_score,
-        recommendation=recommendation
+        recommendation=recommendation,
+        screening_analysis=screening_analysis
     )
+
+    # Skill improvement suggestions
+    learning_suggestions = {
+        "python": "Practise Python programming, functions, OOP and problem solving.",
+        "django": "Build Django applications with models, views and REST APIs.",
+        "rest api": "Learn API development, HTTP methods and Django REST Framework.",
+        "git": "Practise Git commits, branches, merging and GitHub.",
+        "sql": "Practise SQL joins, subqueries and database queries.",
+        "mysql": "Practise database design, joins and MySQL queries.",
+        "javascript": "Learn DOM manipulation, ES6 and asynchronous JavaScript.",
+        "react": "Build React components and practise hooks and API integration.",
+        "html": "Practise semantic HTML and accessible page structures.",
+        "css": "Learn responsive design, Flexbox and CSS Grid.",
+        "mongodb": "Practise MongoDB collections, queries and aggregation.",
+        "machine learning": "Study model training, evaluation and practical ML projects.",
+        "pandas": "Practise data cleaning and analysis using Pandas.",
+        "numpy": "Practise arrays, indexing and numerical operations.",
+        "power bi": "Build dashboards and practise data visualization.",
+        "excel": "Practise formulas, pivot tables and data analysis.",
+    }
+
+    improvement_suggestions = []
+
+    for skill in missing_skill_names:
+        suggestion = learning_suggestions.get(
+            skill.lower(),
+            f"Study {skill} and build a small practical project using it."
+        )
+
+        improvement_suggestions.append({
+            "skill": skill,
+            "suggestion": suggestion
+        })
 
     messages.success(
         request,
-        "Your application was submitted successfully."
+        "Your job application was submitted successfully."
     )
 
     return render(
         request,
-        "candidate_upload_success.html"
+        "candidate_application_analysis.html",
+        {
+            "candidate": candidate,
+            "job": job,
+            "application": application,
+            "match_score": match_score,
+            "matched_skills": matched_skills,
+            "missing_skills": missing_skill_names,
+            "improvement_suggestions": improvement_suggestions,
+            "recommendation": recommendation,
+            "screening_analysis": screening_analysis,
+        }
     )
+
 
 
 

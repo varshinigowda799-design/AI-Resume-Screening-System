@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mock Interview</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+        }
+
+        header {
+            background: #10264e;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.06);
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5e3;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            margin-top: 25px;
+            background: #2875d0;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #1759a5;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .muted {
+            color: #64718a;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2875d0;
+            text-decoration: none;
+        }
+
+        .info {
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            line-height: 1.6;
+            color: #31527d;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Mock Interview System</h1>
+    <p>Practice technical, behavioral and situational interview questions.</p>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>Start Your Mock Interview</h2>
+
+        <p class="muted">
+            Candidate: {{ candidate.full_name }}
+        </p>
+
+        <p class="muted">
+            Enter your target job role and select your interview difficulty.
+        </p>
+
+        {% if error_message %}
+            <div class="error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label for="target_role">Target Job Role</label>
+
+            <input
+                type="text"
+                name="target_role"
+                id="target_role"
+                placeholder="Example: Python Developer"
+                maxlength="150"
+                required
+            >
+
+            <label for="difficulty">Select Difficulty</label>
+
+            <select name="difficulty" id="difficulty" required>
+                <option value="">-- Choose Difficulty --</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+
+            <div class="info">
+                <strong>Interview includes:</strong>
+                <ul>
+                    <li>Technical questions</li>
+                    <li>Behavioral questions</li>
+                    <li>Situational questions</li>
+                </ul>
+            </div>
+
+            <button type="submit">
+                Start Mock Interview
+            </button>
+
+        </form>
+
+        <a href="/candidate/dashboard/" class="back">
+            Back to Candidate Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

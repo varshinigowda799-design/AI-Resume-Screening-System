@@ -18,6 +18,7 @@ from reportlab.pdfgen import canvas
 from openpyxl import Workbook
 
 from .models import Company, Recruiter, Job
+from career_mobility.models import MockInterviewSession
 
 
 
@@ -628,6 +629,16 @@ def recruiter_dashboard(request):
         job__company_id=recruiter.company_id
     )
 
+        # Mock interviews of candidates who applied
+    # to this company's jobs only.
+    mock_interviews = MockInterviewSession.objects.filter(
+        candidate__application__job__company_id=recruiter.company_id
+    ).select_related(
+        "candidate"
+    ).prefetch_related(
+        "questions__answer"
+    ).distinct().order_by("-created_at")
+
     total_jobs = jobs.count()
 
     total_applications = applications.count()
@@ -692,6 +703,8 @@ def recruiter_dashboard(request):
         "highest_score": highest_score,
 
         "lowest_score": lowest_score,
+
+        "mock_interviews": mock_interviews,
 
         "company": recruiter.company,
     }
@@ -925,12 +938,10 @@ def view_applicants(request):
     applications = Application.objects.filter(
         job__company_id=recruiter.company_id
     ).select_related(
-        "candidate",
-        "job",
-        "job__company"
-    ).order_by(
-        "-applied_at"
-    )
+    "candidate",
+    "job",
+    "job__company"
+).order_by("-match_score", "-applied_at")
 
     # AI Resume Score Filter
     if score_filter == "80":
@@ -998,12 +1009,12 @@ def ai_screening(request):
 
     # ONLY THIS COMPANY
     applications = Application.objects.filter(
-        job__company_id=recruiter.company_id
-    ).select_related(
-        "candidate",
-        "job",
-        "job__company"
-    )
+    job__company_id=recruiter.company_id
+).select_related(
+    "candidate",
+    "job",
+    "job__company"
+).order_by("-match_score", "-applied_at")
 
     total_shortlisted = applications.filter(
         match_score__gte=80
@@ -1354,3 +1365,38 @@ def export_excel(request):
     workbook.save(response)
 
     return response
+
+# ============================================================
+# RECRUITER MOCK INTERVIEW RESULTS
+# ============================================================
+
+def recruiter_mock_interviews(request):
+
+    recruiter_id = request.session.get("recruiter_id")
+
+    if not recruiter_id:
+        return redirect("recruiter_login")
+
+    recruiter = get_object_or_404(
+        Recruiter,
+        id=recruiter_id
+    )
+
+    mock_interviews = MockInterviewSession.objects.filter(
+        candidate__application__job__company_id=recruiter.company_id
+    ).select_related(
+        "candidate"
+    ).prefetch_related(
+        "questions__answer"
+    ).distinct().order_by("-created_at")
+
+    context = {
+        "company": recruiter.company,
+        "mock_interviews": mock_interviews,
+    }
+
+    return render(
+        request,
+        "recruiter_mock_interviews.html",
+        context
+    )

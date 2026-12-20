@@ -1,0 +1,214 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview Results</title>
+
+    <link rel="stylesheet" href="{% static 'CSS/recruiter_dashboard.css' %}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .page-header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .interview-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+
+        .interview-card h3 {
+            color: #172554;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 15px 0;
+        }
+
+        .question {
+            background: #f8fafc;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Recruiter</h2>
+
+    <a href="{% url 'recruiter_dashboard' %}">
+        <i class="fa fa-chart-line"></i> Dashboard
+    </a>
+
+    <a href="{% url 'create_job' %}">
+        <i class="fa fa-plus"></i> Post Job
+    </a>
+
+    <a href="{% url 'view_jobs' %}">
+        <i class="fa fa-briefcase"></i> View Jobs
+    </a>
+
+    <a href="{% url 'filter_candidates' %}">
+        <i class="fa fa-users"></i> Candidates
+    </a>
+
+    <a href="{% url 'ai_screening' %}">
+        <i class="fa fa-robot"></i> AI Screening
+    </a>
+
+    <a href="{% url 'view_applicants' %}">
+        <i class="fa fa-file"></i> Applications
+    </a>
+
+    <a href="{% url 'recruiter_mock_interviews' %}">
+        <i class="fa fa-comments"></i> Mock Interviews
+    </a>
+
+    <a href="{% url 'recruiter_login' %}">
+        <i class="fa fa-right-from-bracket"></i> Logout
+    </a>
+</div>
+
+<div class="main-content">
+
+    <a href="{% url 'recruiter_dashboard' %}" class="back-btn">
+        <i class="fa fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="page-header">
+        <h1><i class="fa fa-comments"></i> Mock Interview Results</h1>
+        <p>{{ company.company_name }} - Candidate interview performance</p>
+    </div>
+
+    {% if mock_interviews %}
+
+        {% for interview in mock_interviews %}
+
+            <div class="interview-card">
+
+                <h3>{{ interview.candidate.full_name }}</h3>
+
+                <div class="details">
+                    <span><strong>Role:</strong> {{ interview.target_role }}</span>
+                    <span><strong>Difficulty:</strong> {{ interview.get_difficulty_display }}</span>
+                    <span><strong>Status:</strong> {{ interview.get_status_display }}</span>
+
+                    <span>
+                        <strong>Score:</strong>
+                        {% if interview.score != None %}
+                            {{ interview.score|floatformat:2 }}%
+                        {% else %}
+                            Not available / Manual review
+                        {% endif %}
+                    </span>
+                </div>
+
+                <h4>Questions and Answers</h4>
+
+                {% for question in interview.questions.all %}
+
+                    <div class="question">
+
+                        <p>
+                            <strong>Question {{ question.order }}:</strong>
+                            {{ question.question_text }}
+                        </p>
+
+                        {% if question.answer %}
+
+                            <p>
+                                <strong>Candidate Answer:</strong><br>
+                                {{ question.answer.answer_text|default:"No answer provided" }}
+                            </p>
+
+                            <p>
+                                <strong>Feedback:</strong><br>
+                                {{ question.answer.feedback|default:"No feedback available" }}
+                            </p>
+
+                            <p>
+                                <strong>Evaluation Status:</strong>
+                                {{ question.answer.get_evaluation_status_display }}
+                            </p>
+
+                        {% else %}
+
+                            <p>No answer submitted.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <i class="fa fa-comments fa-2x"></i>
+            <h3>No Mock Interviews Available</h3>
+            <p>Mock interview results will appear here when your company's applicants complete interviews.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```

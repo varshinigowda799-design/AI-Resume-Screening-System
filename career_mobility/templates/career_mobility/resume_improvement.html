@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Improvement Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #263247;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .stat {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 8px;
+        }
+
+        li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .match {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .missing {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #172554;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .back-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Resume Improvement Assistant</h1>
+        <p>Analyze your resume and identify areas for improvement.</p>
+    </div>
+
+    {% if error %}
+        <div class="card">
+            <p class="error">{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if analysis and not analysis.error %}
+
+        <div class="card">
+            <h2>Resume Overview</h2>
+            <p>Total Words</p>
+            <div class="stat">{{ analysis.word_count }}</div>
+        </div>
+
+        <div class="card">
+            <h2>Detected Resume Sections</h2>
+
+            {% if analysis.detected_sections %}
+                <ul>
+                    {% for section in analysis.detected_sections %}
+                        <li>{{ section|title }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No recognized sections detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Missing Sections</h2>
+
+            {% if analysis.missing_sections %}
+                <ul>
+                    {% for section in analysis.missing_sections %}
+                        <li>{{ section }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>All expected sections were detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Weak Phrases Found</h2>
+
+            {% if analysis.weak_phrases %}
+                <ul>
+                    {% for phrase in analysis.weak_phrases %}
+                        <li>{{ phrase }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No common weak phrases were detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Improvement Suggestions</h2>
+
+            <ul>
+                {% for suggestion in analysis.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    {% elif analysis.error %}
+        <div class="card">
+            <p class="error">{{ analysis.error }}</p>
+        </div>
+    {% endif %}
+
+
+    <!-- JOB DESCRIPTION-BASED ANALYSIS -->
+
+    <div class="card">
+
+        <h2>Job Description-Based Resume Analysis</h2>
+
+        <p style="margin-bottom: 18px;">
+            Select a job to compare your resume with its required skills.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="job_id">Select Job</label>
+
+            <select name="job_id" id="job_id" required>
+
+                <option value="">-- Select a Job --</option>
+
+                {% for job in jobs %}
+                    <option value="{{ job.id }}"
+                        {% if selected_job and selected_job.id == job.id %}
+                            selected
+                        {% endif %}>
+                        {{ job.job_title }} -
+                        {% if job.company %}
+                            {{ job.company.company_name }}
+                        {% else %}
+                            Company not specified
+                        {% endif %}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="submit-btn">
+                Analyze My Resume
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if job_analysis %}
+
+        {% if job_analysis.error %}
+
+            <div class="card">
+                <p class="error">{{ job_analysis.error }}</p>
+            </div>
+
+        {% else %}
+
+            <div class="card">
+
+                <h2>Job Match Results</h2>
+
+                <p>Selected Position: <strong>{{ job_analysis.job_title }}</strong></p>
+
+                <div class="stat">
+                    {{ job_analysis.match_percentage }}%
+                </div>
+
+                <p>Skill Keyword Match Percentage</p>
+
+                <p style="margin-top: 12px;">
+                    Total Required Skills:
+                    <strong>{{ job_analysis.total_required_skills }}</strong>
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Matching Skills</h2>
+
+                {% if job_analysis.matched_skills %}
+                    <ul>
+                        {% for skill in job_analysis.matched_skills %}
+                            <li class="match">
+                                {{ skill }} - Found in Resume
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No matching skills were found.</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+
+                <h2>Missing Skills</h2>
+
+                {% if job_analysis.missing_skills %}
+                    <ul>
+                        {% for skill in job_analysis.missing_skills %}
+                            <li class="missing">
+                                {{ skill }} - Not found in Resume
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>All listed job skills were found in your resume.</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+
+                <h2>Job-Specific Improvement Suggestions</h2>
+
+                <ul>
+                    {% for suggestion in job_analysis.suggestions %}
+                        <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <a href="{% url 'candidate_dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

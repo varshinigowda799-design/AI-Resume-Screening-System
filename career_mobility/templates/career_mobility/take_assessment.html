@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+        }
+
+        header {
+            background: #10264e;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.06);
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5eaf2;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ccd5e3;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f3f6fc;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #e5edfa;
+        }
+
+        button {
+            background: #2875d0;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1759a5;
+        }
+
+        .muted {
+            color: #64718a;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .info {
+            background: #eaf2ff;
+            color: #174b8a;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Practical Skill Assessment</h1>
+    <p>Evaluate your knowledge through skill-based questions.</p>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>{{ assessment.skill.name }} Assessment</h2>
+
+        <p class="muted">
+            Candidate: {{ candidate.full_name }}
+        </p>
+
+        <p class="muted">
+            Total Questions: {{ questions|length }}
+        </p>
+
+        <div class="info">
+            Please answer all questions before submitting your assessment.
+            Multiple-choice questions are automatically evaluated.
+            Written and coding answers require human review.
+        </div>
+
+        {% if error_message %}
+            <div class="error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            {% for question in questions %}
+
+                <div class="question">
+
+                    <h3>
+                        Question {{ forloop.counter }}
+                    </h3>
+
+                    <p>
+                        {{ question.question_text }}
+                    </p>
+
+                    {% if question.question_type == "mcq" %}
+
+                        {% for option in question.options %}
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="question_{{ question.id }}"
+                                    value="{{ option }}"
+                                >
+
+                                {{ option }}
+
+                            </label>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <textarea
+                            name="question_{{ question.id }}"
+                            placeholder="Write your answer here..."
+                        ></textarea>
+
+                    {% endif %}
+
+                    <p class="muted">
+                        Difficulty: {{ question.difficulty }}
+                        | Marks: {{ question.max_marks }}
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p>No questions are available.</p>
+
+            {% endfor %}
+
+            {% if questions %}
+
+                <button type="submit">
+                    Submit Assessment
+                </button>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

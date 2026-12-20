@@ -115,6 +115,11 @@ class Application(models.Model):
         max_length=100,
         default="Not Recommended"
     )
+        # Advanced AI screening analysis
+    screening_analysis = models.JSONField(
+        default=dict,
+        blank=True
+    )
 
     def __str__(self):
         return f"{self.candidate.full_name} - {self.job.job_title}"

@@ -159,4 +159,9 @@ path(
         views.export_excel,
         name="export_excel"
     ),
+
+    path("mock-interviews/",
+         views.recruiter_mock_interviews,
+         name="recruiter_mock_interviews"
+    ),
 ]

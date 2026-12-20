@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced AI Resume Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        }
+
+        h1, h2 {
+            color: #173766;
+        }
+
+        .score {
+            font-size: 40px;
+            font-weight: bold;
+            color: #2875d0;
+        }
+
+        .factor {
+            margin: 22px 0;
+        }
+
+        .factor-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .bar {
+            height: 12px;
+            background: #e0e6ef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #2875d0;
+        }
+
+        .unknown {
+            color: #8a5100;
+            font-size: 13px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .matched {
+            background: #e1f5e9;
+            color: #176b3a;
+        }
+
+        .missing {
+            background: #fff0d9;
+            color: #8a5100;
+        }
+
+        .suggestion {
+            background: #f2f6ff;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #176b3a;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #173766;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 5px;
+        }
+
+        .note {
+            color: #68758a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Advanced AI Resume Analysis</h1>
+
+        <h3>{{ job.job_title }}</h3>
+
+        <p>Company: {{ job.company }}</p>
+
+        <p>Hello {{ candidate.full_name }},</p>
+
+        <p>Your application has been submitted successfully.</p>
+
+        <h2>Overall Resume Match</h2>
+
+        <div class="score">{{ match_score }}%</div>
+
+        <div class="bar">
+            <div class="fill"
+                 style="width: {{ match_score }}%;"></div>
+        </div>
+
+        <p>
+            Recommendation:
+            <span class="status">{{ recommendation }}</span>
+        </p>
+
+        <p>Application Status: {{ application.status }}</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>AI Matching Factor Analysis</h2>
+
+        <p class="note">
+            Your resume is evaluated using five matching factors.
+            Unknown information is excluded from the score.
+        </p>
+
+        <div class="factor">
+            <div class="factor-header">
+                <span>Technical Skills (40%)</span>
+
+                {% if screening_analysis.factor_scores.skills != None %}
+                    <span>{{ screening_analysis.factor_scores.skills }}%</span>
+                {% else %}
+                    <span class="unknown">Not Available</span>
+                {% endif %}
+            </div>
+
+            {% if screening_analysis.factor_scores.skills != None %}
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ screening_analysis.factor_scores.skills }}%;">
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+
+        <div class="factor">
+            <div class="factor-header">
+                <span>Experience (20%)</span>
+
+                {% if screening_analysis.factor_scores.experience != None %}
+                    <span>{{ screening_analysis.factor_scores.experience }}%</span>
+                {% else %}
+                    <span class="unknown">Not Available</span>
+                {% endif %}
+            </div>
+
+            {% if screening_analysis.factor_scores.experience != None %}
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ screening_analysis.factor_scores.experience }}%;">
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+
+        <div class="factor">
+            <div class="factor-header">
+                <span>Education (10%)</span>
+
+                {% if screening_analysis.factor_scores.education != None %}
+                    <span>{{ screening_analysis.factor_scores.education }}%</span>
+                {% else %}
+                    <span class="unknown">Not Available</span>
+                {% endif %}
+            </div>
+
+            {% if screening_analysis.factor_scores.education != None %}
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ screening_analysis.factor_scores.education }}%;">
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+
+        <div class="factor">
+            <div class="factor-header">
+                <span>Project Relevance (15%)</span>
+
+                {% if screening_analysis.factor_scores.projects != None %}
+                    <span>{{ screening_analysis.factor_scores.projects }}%</span>
+                {% else %}
+                    <span class="unknown">Not Available</span>
+                {% endif %}
+            </div>
+
+            {% if screening_analysis.factor_scores.projects != None %}
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ screening_analysis.factor_scores.projects }}%;">
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+
+        <div class="factor">
+            <div class="factor-header">
+                <span>Resume Evidence (15%)</span>
+
+                {% if screening_analysis.factor_scores.evidence != None %}
+                    <span>{{ screening_analysis.factor_scores.evidence }}%</span>
+                {% else %}
+                    <span class="unknown">Not Available</span>
+                {% endif %}
+            </div>
+
+            {% if screening_analysis.factor_scores.evidence != None %}
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ screening_analysis.factor_scores.evidence }}%;">
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <p class="note">
+            Available scoring weight:
+            {{ screening_analysis.available_weight }} / 100
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Skills Matched</h2>
+
+        {% for skill in matched_skills %}
+            <span class="tag matched">{{ skill }}</span>
+        {% empty %}
+            <p>No matching skills found.</p>
+        {% endfor %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Skills You Can Improve</h2>
+
+        {% for skill in missing_skills %}
+            <span class="tag missing">{{ skill }}</span>
+        {% empty %}
+            <p>All listed job skills are matched!</p>
+        {% endfor %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Personalized Improvement Suggestions</h2>
+
+        {% for item in improvement_suggestions %}
+
+            <div class="suggestion">
+                <h3>{{ item.skill }}</h3>
+                <p>{{ item.suggestion }}</p>
+            </div>
+
+        {% empty %}
+
+            <p>No missing skills were identified in the configured job requirements.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>What's Next?</h2>
+
+        <p>
+            Improve missing skills, practise through projects,
+            and update your resume as you gain experience.
+        </p>
+
+        <a href="{% url 'candidate_dashboard' %}" class="btn">
+            Back to Dashboard
+        </a>
+
+        <a href="{% url 'application_history' %}" class="btn">
+            My Applications
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

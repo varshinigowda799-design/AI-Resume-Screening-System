@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Interview Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #17233c;
+        }
+
+        header {
+            background: #10264e;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.06);
+            margin-bottom: 22px;
+        }
+
+        .score {
+            text-align: center;
+            background: #eef5ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .score h1 {
+            color: #2168b5;
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .question {
+            border: 1px solid #dce4f0;
+            padding: 20px;
+            border-radius: 9px;
+            margin-top: 20px;
+        }
+
+        .answer {
+            background: #f5f7fb;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .feedback {
+            background: #eef7f0;
+            color: #27633b;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .manual {
+            background: #fff8e8;
+            color: #805b12;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .muted {
+            color: #64718a;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 18px;
+            background: #2875d0;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #1759a5;
+        }
+
+        .status {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #245b9d;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 13px;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mock Interview Results</h1>
+    <p>Review your answers and feedback.</p>
+</header>
+
+<main>
+
+    <div class="card">
+
+        <h2>{{ interview.target_role }}</h2>
+
+        <p class="muted">
+            Candidate: {{ candidate.full_name }}
+        </p>
+
+        <p class="muted">
+            Difficulty: {{ interview.difficulty|title }}
+        </p>
+
+        <div class="score">
+
+            {% if interview.score != None %}
+
+                <p>Overall Keyword-Based Score</p>
+
+                <h1>{{ interview.score|floatformat:1 }}%</h1>
+
+                <p class="muted">
+                    This score measures expected keyword coverage.
+                    It is not a definitive measure of interview ability.
+                </p>
+
+            {% else %}
+
+                <h2>Manual Review Required</h2>
+
+                <p class="muted">
+                    A final score is not available because
+                    {{ manual_review_count }} answer(s) require manual review.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <h3>Overall Feedback</h3>
+
+        <p class="muted">
+            {{ interview.overall_feedback }}
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Question-wise Feedback</h2>
+
+        {% for response in responses %}
+
+            <div class="question">
+
+                <span class="status">
+                    {{ response.question.question_type }}
+                </span>
+
+                <h3>
+                    Question {{ forloop.counter }}:
+                    {{ response.question.question_text }}
+                </h3>
+
+                <p><strong>Your Answer:</strong></p>
+
+                <div class="answer">
+                    {{ response.answer_text }}
+                </div>
+
+                {% if response.awarded_marks != None %}
+
+                    <p>
+                        <strong>Marks:</strong>
+                        {{ response.awarded_marks|floatformat:1 }}
+                        / {{ response.question.max_marks }}
+                    </p>
+
+                    <div class="feedback">
+                        {{ response.feedback }}
+                    </div>
+
+                {% else %}
+
+                    <div class="manual">
+                        {{ response.feedback }}
+                        <br>
+                        This answer needs manual evaluation.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="muted">No submitted answers are available.</p>
+
+        {% endfor %}
+
+        <a href="/candidate/dashboard/" class="button">
+            Back to Candidate Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
