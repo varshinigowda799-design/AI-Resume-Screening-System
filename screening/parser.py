@@ -1,9 +1,5 @@
 import pdfplumber
 import re
-import spacy
-
-# Load spaCy model
-nlp = spacy.load("en_core_web_sm")
 
 # Skill List
 SKILLS = [
