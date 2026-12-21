@@ -1,10 +1,181 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Resume Screening System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102a56;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #102a56;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 30px 20px 75px;
+        }
+
+        .card {
+            background: white;
+            width: 330px;
+            padding: 35px 25px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #102a56;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            padding: 13px;
+            margin-top: 12px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #102a56;
+        }
+
+        .login {
+            background: #e8eef9;
+            color: #102a56;
+        }
+
+        .login:hover {
+            background: #d4def0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #102a56;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 360px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to the Online Resume Screening System</h1>
-    <p>Django project is working successfully.</p>
+
+<header>
+    <h2>Online Resume Screening System</h2>
+</header>
+
+<section class="hero">
+    <h1>Welcome to Online Resume Screening System</h1>
+
+    <p>
+        Build your career with AI-powered resume screening.
+        <br>
+        Candidates can explore job opportunities and recruiters
+        can find suitable candidates.
+    </p>
+</section>
+
+<section class="container">
+
+    <div class="card">
+        <h2>Candidate Portal</h2>
+
+        <p>
+            Register your account, upload your resume,
+            check your ATS score and explore recommended jobs.
+        </p>
+
+        <a href="{% url 'candidate_register' %}" class="btn">
+            Candidate Register
+        </a>
+
+        <a href="{% url 'candidate_login' %}" class="btn login">
+            Candidate Login
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Recruiter Portal</h2>
+
+        <p>
+            Create your recruiter account, post job openings,
+            screen resumes and manage applicants.
+        </p>
+
+        <a href="{% url 'recruiter_register' %}" class="btn">
+            Recruiter Register
+        </a>
+
+        <a href="{% url 'recruiter_login' %}" class="btn login">
+            Recruiter Login
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    <p>Online Resume Screening System | AI-Powered Recruitment</p>
+</footer>
+
 </body>
 </html>
